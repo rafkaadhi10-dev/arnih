@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Warisan Islam (Faraidh)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #0f6b5a;
+    --primary-dark: #0a4f43;
+    --primary-light: #1a8a76;
+    --gold: #c9a84c;
+    --gold-light: #e8d48b;
+    --gold-dark: #a8882e;
+    --cream: #faf6ef;
+    --bg: #f0ebe0;
+    --card: #ffffff;
+    --text: #2d2a24;
+    --text-secondary: #6b6558;
+    --border: #e0d8c8;
+    --shadow: 0 2px 16px rgba(0,0,0,0.08);
+    --radius: 12px;
+    --success: #2d8f5c;
+    --danger: #c0392b;
+    --info: #2980b9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Hiasan Header ── */
+  .header-pattern {
+    position: relative;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    overflow: hidden;
+    padding: 60px 24px 50px;
+    text-align: center;
+    color: #fff;
+  }
+  .header-pattern::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(201,168,76,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(255,255,255,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .header-pattern .geo-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image:
+      repeating-conic-gradient(#fff 0% 25%, transparent 0% 50%);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .header-pattern h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: 1px;
+    position: relative;
+  }
+  .header-pattern h1 span { color: var(--gold-light); }
+  .header-pattern p {
+    max-width: 600px;
+    margin: 14px auto 0;
+    font-size: 1.05rem;
+    opacity: 0.9;
+    font-weight: 300;
+    position: relative;
+  }
+  .header-pattern .divider {
+    width: 100px;
+    height: 3px;
+    background: var(--gold);
+    margin: 18px auto 0;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ── Deceased Gender ── */
+  .gender-section {
+    margin-top: -28px;
+    position: relative;
+    z-index: 2;
+  }
+  .gender-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid var(--border);
+  }
+  .gender-card label {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .gender-options {
+    display: flex;
+    gap: 10px;
+  }
+  .gender-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .gender-options label:hover { border-color: var(--primary-light); }
+  .gender-options input[type="radio"] { accent-color: var(--primary); width: 16px; height: 16px; }
+  .gender-options input[type="radio"]:checked + span { color: var(--primary); }
+  .gender-options label:has(input:checked) {
+    border-color: var(--primary);
+    background: rgba(15,107,90,0.06);
+  }
+
+  /* ── Info note ── */
+  .info-note {
+    background: rgba(41,128,185,0.08);
+    border-left: 4px solid var(--info);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+  .info-note strong { color: var(--text); }
+
+  /* ── Kategori ── */
+  .kategori {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-top: 24px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .kategori-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .kategori-header:hover { background: rgba(15,107,90,0.03); }
+  .kategori-header .icon {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .kategori-header .icon.inti { background: rgba(15,107,90,0.12); color: var(--primary); }
+  .kategori-header .icon.cabang { background: rgba(201,168,76,0.15); color: var(--gold-dark); }
+  .kategori-header .icon.tambahan { background: rgba(192,57,43,0.1); color: var(--danger); }
+  .kategori-header h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    flex: 1;
+  }
+  .kategori-header .badge {
+    font-size: 0.75rem;
+    background: var(--cream);
+    padding: 2px 12px;
+    border-radius: 20px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  .kategori-header .arrow {
+    transition: transform 0.3s;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+  }
+  .kategori-header .arrow.open { transform: rotate(180deg); }
+
+  .kategori-body {
+    padding: 0 24px 24px;
+    display: none;
+  }
+  .kategori-body.open { display: block; }
+
+  /* ── Grid input ── */
+  .input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .input-group label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .input-group label .sub {
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: #999;
+  }
+  .input-group input[type="number"] {
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    width: 100%;
+    transition: border 0.2s, box-shadow 0.2s;
+    background: var(--cream);
+    color: var(--text);
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .input-group input[type="number"]::-webkit-outer-spin-button,
+  .input-group input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .input-group input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15,107,90,0.12);
+    background: #fff;
+  }
+
+  /* ── Tombol Hitung ── */
+  .btn-wrapper {
+    text-align: center;
+    margin-top: 32px;
+  }
+  .btn-hitung {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    border: none;
+    padding: 16px 56px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(15,107,90,0.3);
+    letter-spacing: 0.5px;
+  }
+  .btn-hitung:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(15,107,90,0.4);
+  }
+  .btn-hitung:active { transform: translateY(0); }
+  .btn-hitung:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* ── Hasil ── */
+  .hasil-section {
+    margin-top: 32px;
+    display: none;
+  }
+  .hasil-section.show { display: block; }
+  .hasil-section .scroll-hint {
+    text-align: center;
+    margin-top: -8px;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+  .hasil-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hasil-card .hasil-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 18px 24px;
+    text-align: center;
+  }
+  .hasil-card .hasil-header h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+  .hasil-card .hasil-header p {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+
+  .hasil-total {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 24px;
+    background: rgba(15,107,90,0.04);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .hasil-total .total-item {
+    text-align: center;
+  }
+  .hasil-total .total-item .num {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .hasil-total .total-item .lbl {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+  .hasil-total .total-item .num.gold { color: var(--gold-dark); }
+  .hasil-total .total-item .num.danger { color: var(--danger); }
+
+  .hasil-daftar {
+    padding: 16px 24px 24px;
+  }
+  .hasil-daftar .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0ebe0;
+    gap: 12px;
+  }
+  .hasil-daftar .row:last-child { border-bottom: none; }
+  .hasil-daftar .row .name {
+    font-weight: 500;
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .hasil-daftar .row .name .jml { color: var(--text-secondary); font-weight: 400; font-size: 0.8rem; }
+  .hasil-daftar .row .share {
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    color: var(--primary);
+    text-align: right;
+  }
+  .hasil-daftar .row .share.zero { color: var(--text-secondary); font-weight: 400; }
+  .hasil-daftar .row .share .detail {
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    display: block;
+  }
+  .hasil-daftar .row .bar-container {
+    width: 100px;
+    height: 6px;
+    background: #eee;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .hasil-daftar .row .bar-container .bar {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--primary-light), var(--primary));
+    transition: width 0.6s ease;
+  }
+  .hasil-daftar .row .bar-container .bar.gold { background: linear-gradient(90deg, var(--gold-light), var(--gold)); }
+  .hasil-daftar .row .bar-container .bar.orange { background: linear-gradient(90deg, #e67e22, #d35400); }
+  .hasil-daftar .row .bar-container .bar.teal { background: linear-gradient(90deg, #1abc9c, #16a085); }
+
+  .empty-result {
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+  .empty-result .icon { font-size: 3rem; margin-bottom: 12px; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 32px 20px 24px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  .footer .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--gold-dark);
+    margin-bottom: 8px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .header-pattern { padding: 40px 16px 36px; }
+    .gender-card { flex-direction: column; align-items: stretch; }
+    .gender-options { justify-content: center; }
+    .kategori-header { padding: 14px 16px; }
+    .kategori-body { padding: 0 16px 16px; }
+    .input-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hasil-total { flex-direction: column; gap: 8px; }
+    .hasil-daftar { padding: 12px 16px 16px; }
+    .hasil-daftar .row .bar-container { width: 60px; }
+    .btn-hitung { padding: 14px 36px; width: 100%; }
+  }
+  @media (max-width: 400px) {
+    .input-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Language Switcher ── */
+  .lang-switcher {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+  .lang-btn {
+    padding: 6px 16px;
+    border: 2px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.25s;
+    font-family: inherit;
+  }
+  .lang-btn:hover {
+    border-color: rgba(255,255,255,0.5);
+    color: #fff;
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+  .lang-btn .flag { margin-right: 4px; }
+  body.rtl { direction: rtl; }
+  body.rtl .kategori-header { flex-direction: row-reverse; }
+  body.rtl .info-note { border-left: none; border-right: 4px solid var(--info); border-radius: 8px 0 0 8px; }
+  body.rtl .hasil-daftar .row { flex-direction: row-reverse; }
+  body.rtl .hasil-daftar .row .share { text-align: left; }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header-pattern">
+  <div class="geo-overlay"></div>
+  <h1 data-i18n="header.title">⚖️ Kalkulator <span data-i18n="header.titleSpan">Warisan</span></h1>
+  <p data-i18n="header.subtitle">Hitung pembagian harta warisan sesuai syariat Islam (Ilmu Faraidh) berdasarkan Al-Qur'an dan Sunnah.</p>
+  <div class="divider"></div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" data-lang="id" onclick="switchLang('id')"><span class="flag">🇮🇩</span> Indonesia</button>
+    <button class="lang-btn" data-lang="ar" onclick="switchLang('ar')"><span class="flag">🇸🇦</span> العربية</button>
+    <button class="lang-btn" data-lang="en" onclick="switchLang('en')"><span class="flag">🇬🇧</span> English</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===== GENDER ===== -->
+  <section class="gender-section">
+    <div class="gender-card">
+      <label data-i18n="gender.label">Jenis Kelamin Pewaris (Mayyit):</label>
+      <div class="gender-options">
+        <label><input type="radio" name="gender" value="male" checked> <span data-i18n="gender.male">👤 Laki-laki</span></label>
+        <label><input type="radio" name="gender" value="female"> <span data-i18n="gender.female">👩 Perempuan</span></label>
+      </div>
+    </div>
+  </section>
+
+  <div class="info-note">
+    <strong data-i18n="info.title">ℹ️ Petunjuk:</strong> <span data-i18n="info.desc">Isi jumlah anggota keluarga pada setiap kategori di bawah. Kosongkan (0) jika tidak ada. Urutan prioritas ahli waris telah disusun sesuai kaidah faraidh.</span>
+  </div>
+
+  <!-- ===== KATEGORI 1: KELUARGA INTI ===== -->
+  <section class="kategori" id="k1">
+    <div class="kategori-header" onclick="toggleKategori(this)">
+      <div class="icon inti">👨‍👩‍👧‍👦</div>
+      <h2 data-i18n="cat1.title">Keluarga Inti</h2>
+      <span class="badge" data-i18n="cat1.badge">Prioritas 1</span>
+      <span class="arrow open">▾</span>
+    </div>
+    <div class="kategori-body open" id="body-k1">
+      <div class="input-grid">
+        <div class="input-group">
+          <label data-i18n="input.anakPerempuan">Anak Perempuan <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="anak-perempuan" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.anakLaki">Anak Laki-laki <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="anak-laki" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.cucuPerempuan">Cucu Perempuan <span class="sub" data-i18n="sub.fromSon">(dari anak laki-laki)</span></label>
+          <input type="number" id="cucu-perempuan" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.cucuLaki">Cucu Laki-laki <span class="sub" data-i18n="sub.fromSon">(dari anak laki-laki)</span></label>
+          <input type="number" id="cucu-laki" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.anakCucuLaki">Anak dari Cucu Laki-laki <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="anak-cucu-laki" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.suami">Suami <span class="sub" data-i18n="sub.yesno">(ada/tidak)</span></label>
+          <input type="number" id="suami" min="0" max="1" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.istri">Istri <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="istri" min="0" max="4" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.ayah">Ayah <span class="sub" data-i18n="sub.yesno">(ada/tidak)</span></label>
+          <input type="number" id="ayah" min="0" max="1" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.ibu">Ibu <span class="sub" data-i18n="sub.yesno">(ada/tidak)</span></label>
+          <input type="number" id="ibu" min="0" max="1" value="0" placeholder="0">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KATEGORI 2: KELUARGA CABANG ===== -->
+  <section class="kategori" id="k2">
+    <div class="kategori-header" onclick="toggleKategori(this)">
+      <div class="icon cabang">👥</div>
+      <h2 data-i18n="cat2.title">Keluarga Cabang (Saudara)</h2>
+      <span class="badge" data-i18n="cat2.badge">Prioritas 2</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="kategori-body" id="body-k2">
+      <div class="input-grid">
+        <div class="input-group">
+          <label data-i18n="input.saudariKandung">Saudari Kandung <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="saudari-kandung" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.saudaraKandung">Saudara Kandung <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="saudara-kandung" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.saudariSeayah">Saudari Seayah <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="saudari-seayah" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.saudaraSeayah">Saudara Seayah <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="saudara-seayah" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.saudariSeibu">Saudari Seibu <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="saudari-seibu" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.saudaraSeibu">Saudara Seibu <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="saudara-seibu" min="0" max="99" value="0" placeholder="0">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KATEGORI 3: ANGGOTA TAMBAHAN ===== -->
+  <section class="kategori" id="k3">
+    <div class="kategori-header" onclick="toggleKategori(this)">
+      <div class="icon tambahan">🌿</div>
+      <h2 data-i18n="cat3.title">Anggota Tambahan (Asabah)</h2>
+      <span class="badge" data-i18n="cat3.badge">Prioritas 3</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="kategori-body" id="body-k3">
+      <div class="input-grid">
+        <div class="input-group">
+          <label data-i18n="input.pamanKandung">Paman Kandung <span class="sub" data-i18n="sub.pamanKandung">(saudara kandung ayah)</span></label>
+          <input type="number" id="paman-kandung" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.pamanSeayah">Paman Seayah <span class="sub" data-i18n="sub.pamanSeayah">(saudara seayah ayah)</span></label>
+          <input type="number" id="paman-seayah" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.anakPamanKandung">Anak Laki-laki Paman Kandung <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="anak-paman-kandung" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.cucuPamanKandung">Cucu Laki-laki Paman Kandung <span class="sub" data-i18n="sub.cucuPamanKandung">(anak dari anak paman kandung)</span></label>
+          <input type="number" id="cucu-paman-kandung" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.anakPamanSeayah">Anak Laki-laki Paman Seayah <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="anak-paman-seayah" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.cucuPamanSeayah">Cucu Laki-laki Paman Seayah <span class="sub" data-i18n="sub.cucuPamanSeayah">(anak dari anak paman seayah)</span></label>
+          <input type="number" id="cucu-paman-seayah" min="0" max="99" value="0" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label data-i18n="input.anakSaudaraSeayah">Anak Laki-laki Saudara Seayah <span class="sub" data-i18n="sub.count">(jumlah)</span></label>
+          <input type="number" id="anak-saudara-seayah" min="0" max="99" value="0" placeholder="0">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOMBOL ===== -->
+  <div class="btn-wrapper">
+    <button class="btn-hitung" id="btnHitung" onclick="hitungWarisan()" data-i18n="button.calculate">📊 Hitung Pembagian Warisan</button>
+  </div>
+
+  <!-- ===== HASIL ===== -->
+  <section class="hasil-section" id="hasilSection">
+    <div class="scroll-hint" data-i18n="result.scrollHint">⬇ Scroll ke bawah untuk lihat hasil ⬇</div>
+    <div class="hasil-card" id="hasilCard">
+      <div class="hasil-header">
+        <h3 data-i18n="result.title">📜 Hasil Pembagian Warisan</h3>
+        <p data-i18n="result.subtitle">Berdasarkan Ilmu Faraidh</p>
+      </div>
+      <div class="hasil-total" id="hasilTotal">
+        <div class="total-item">
+          <div class="num" id="totalFraction">—</div>
+          <div class="lbl" data-i18n="result.totalLabel">Total bagian</div>
+        </div>
+        <div class="total-item">
+          <div class="num gold" id="asalMasalah">—</div>
+          <div class="lbl" data-i18n="result.asalLabel">Asal Masalah</div>
+        </div>
+        <div class="total-item">
+          <div class="num" id="statusBagian">—</div>
+          <div class="lbl" data-i18n="result.statusLabel">Status</div>
+        </div>
+      </div>
+      <div class="hasil-daftar" id="hasilDaftar">
+        <div class="empty-result">
+          <div class="icon">📋</div>
+          <p data-i18n="result.empty">Silakan isi data dan tekan tombol hitung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <p data-i18n="footer.credit">Kalkulator Warisan Islam — Faraidh © 2025</p>
+    <p style="margin-top:4px;font-size:0.78rem;" data-i18n="footer.note">Hasil bersifat informatif. Konsultasikan dengan ahli faraidh untuk keputusan resmi.</p>
+  </footer>
+
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ─── Translations ───
+const LANG = {
+  id: { name: 'Indonesia', dir: 'ltr' },
+  ar: { name: 'العربية', dir: 'rtl' },
+  en: { name: 'English', dir: 'ltr' },
+};
+const TRANS = {
+  'header.title': { id: '⚖️ Kalkulator Warisan', ar: '⚖️ حاسبة الميراث', en: '⚖️ Inheritance Calculator' },
+  'header.titleSpan': { id: 'Warisan', ar: 'الميراث', en: 'Calculator' },
+  'header.subtitle': { id: 'Hitung pembagian harta warisan sesuai syariat Islam (Ilmu Faraidh) berdasarkan Al-Qur\'an dan Sunnah.', ar: 'احسب تقسيم الميراث وفقًا للشريعة الإسلامية (علم الفرائض) استنادًا إلى القرآن والسنة.', en: 'Calculate inheritance distribution according to Islamic law (Faraidh) based on the Qur\'an and Sunnah.' },
+  'gender.label': { id: 'Jenis Kelamin Pewaris (Mayyit):', ar: 'جنس الميت:', en: 'Deceased Gender:' },
+  'gender.male': { id: '👤 Laki-laki', ar: '👤 ذكر', en: '👤 Male' },
+  'gender.female': { id: '👩 Perempuan', ar: '👩 أنثى', en: '👩 Female' },
+  'info.title': { id: 'ℹ️ Petunjuk:', ar: 'ℹ️ تعليمات:', en: 'ℹ️ Instructions:' },
+  'info.desc': { id: 'Isi jumlah anggota keluarga pada setiap kategori di bawah. Kosongkan (0) jika tidak ada. Urutan prioritas ahli waris telah disusun sesuai kaidah faraidh.', ar: 'أدخل عدد أفراد الأسرة في كل فئة أدناه. اترك (0) إذا لم يوجد. تم ترتيب أولوية الورثة وفقًا لقواعد الفرائض.', en: 'Enter the number of family members in each category below. Leave (0) if none. Heir priority is arranged according to faraidh rules.' },
+  'cat1.title': { id: 'Keluarga Inti', ar: 'العائلة الأساسية', en: 'Nuclear Family' },
+  'cat1.badge': { id: 'Prioritas 1', ar: 'الأولوية ١', en: 'Priority 1' },
+  'cat2.title': { id: 'Keluarga Cabang (Saudara)', ar: 'الإخوة', en: 'Siblings' },
+  'cat2.badge': { id: 'Prioritas 2', ar: 'الأولوية ٢', en: 'Priority 2' },
+  'cat3.title': { id: 'Anggota Tambahan (Asabah)', ar: 'العصبة', en: 'Additional Heirs (Asabah)' },
+  'cat3.badge': { id: 'Prioritas 3', ar: 'الأولوية ٣', en: 'Priority 3' },
+  'sub.count': { id: '(jumlah)', ar: '(العدد)', en: '(count)' },
+  'sub.yesno': { id: '(ada/tidak)', ar: '(موجود/لا)', en: '(yes/no)' },
+  'sub.fromSon': { id: '(dari anak laki-laki)', ar: '(من الابن)', en: '(from son)' },
+  'sub.pamanKandung': { id: '(saudara kandung ayah)', ar: '(أخ شقيق للأب)', en: '(full paternal uncle)' },
+  'sub.pamanSeayah': { id: '(saudara seayah ayah)', ar: '(أخ لأب للأب)', en: '(consanguine paternal uncle)' },
+  'sub.cucuPamanKandung': { id: '(anak dari anak paman kandung)', ar: '(ابن ابن العم الشقيق)', en: '(son of full paternal uncle\'s son)' },
+  'sub.cucuPamanSeayah': { id: '(anak dari anak paman seayah)', ar: '(ابن ابن العم لأب)', en: '(son of consanguine paternal uncle\'s son)' },
+  'input.anakPerempuan': { id: 'Anak Perempuan', ar: 'البنت', en: 'Daughter' },
+  'input.anakLaki': { id: 'Anak Laki-laki', ar: 'الابن', en: 'Son' },
+  'input.cucuPerempuan': { id: 'Cucu Perempuan', ar: 'بنت الابن', en: 'Granddaughter (from son)' },
+  'input.cucuLaki': { id: 'Cucu Laki-laki', ar: 'ابن الابن', en: 'Grandson (from son)' },
+  'input.anakCucuLaki': { id: 'Anak dari Cucu Laki-laki', ar: 'ابن ابن الابن', en: 'Great-grandson' },
+  'input.suami': { id: 'Suami', ar: 'الزوج', en: 'Husband' },
+  'input.istri': { id: 'Istri', ar: 'الزوجة', en: 'Wife' },
+  'input.ayah': { id: 'Ayah', ar: 'الأب', en: 'Father' },
+  'input.ibu': { id: 'Ibu', ar: 'الأم', en: 'Mother' },
+  'input.saudariKandung': { id: 'Saudari Kandung', ar: 'الأخت الشقيقة', en: 'Full Sister' },
+  'input.saudaraKandung': { id: 'Saudara Kandung', ar: 'الأخ الشقيق', en: 'Full Brother' },
+  'input.saudariSeayah': { id: 'Saudari Seayah', ar: 'الأخت لأب', en: 'Consanguine Sister' },
+  'input.saudaraSeayah': { id: 'Saudara Seayah', ar: 'الأخ لأب', en: 'Consanguine Brother' },
+  'input.saudariSeibu': { id: 'Saudari Seibu', ar: 'الأخت لأم', en: 'Uterine Sister' },
+  'input.saudaraSeibu': { id: 'Saudara Seibu', ar: 'الأخ لأم', en: 'Uterine Brother' },
+  'input.pamanKandung': { id: 'Paman Kandung', ar: 'العم الشقيق', en: 'Full Paternal Uncle' },
+  'input.pamanSeayah': { id: 'Paman Seayah', ar: 'العم لأب', en: 'Consanguine Paternal Uncle' },
+  'input.anakPamanKandung': { id: 'Anak Lk Paman Kandung', ar: 'ابن العم الشقيق', en: 'Son of Full Paternal Uncle' },
+  'input.cucuPamanKandung': { id: 'Cucu Lk Paman Kandung', ar: 'ابن ابن العم الشقيق', en: 'Grandson of Full Paternal Uncle' },
+  'input.anakPamanSeayah': { id: 'Anak Lk Paman Seayah', ar: 'ابن العم لأب', en: 'Son of Consanguine Paternal Uncle' },
+  'input.cucuPamanSeayah': { id: 'Cucu Lk Paman Seayah', ar: 'ابن ابن العم لأب', en: 'Grandson of Consanguine Paternal Uncle' },
+  'input.anakSaudaraSeayah': { id: 'Anak Lk Sdr Seayah', ar: 'ابن الأخ لأب', en: 'Son of Consanguine Brother' },
+  'button.calculate': { id: '📊 Hitung Pembagian Warisan', ar: '📊 احسب الميراث', en: '📊 Calculate Inheritance' },
+  'result.scrollHint': { id: '⬇ Scroll ke bawah untuk lihat hasil ⬇', ar: '⬇ تمرير لأسفل لرؤية النتيجة ⬇', en: '⬇ Scroll down to see results ⬇' },
+  'result.title': { id: '📜 Hasil Pembagian Warisan', ar: '📜 نتيجة تقسيم الميراث', en: '📜 Inheritance Distribution Result' },
+  'result.subtitle': { id: 'Berdasarkan Ilmu Faraidh', ar: 'بناءً على علم الفرائض', en: 'Based on Faraidh' },
+  'result.totalLabel': { id: 'Total bagian', ar: 'مجموع الحصص', en: 'Total shares' },
+  'result.asalLabel': { id: 'Asal Masalah', ar: 'أصل المسألة', en: 'Base Number' },
+  'result.statusLabel': { id: 'Status', ar: 'الحالة', en: 'Status' },
+  'result.empty': { id: 'Silakan isi data dan tekan tombol hitung.', ar: 'يرجى إدخال البيانات والضغط على زر الحساب.', en: 'Please fill in the data and press the calculate button.' },
+  'result.mahjub': { id: 'Terhalang (Mahjub)', ar: 'محجوب', en: 'Blocked (Mahjub)' },
+  'status.sempurna': { id: 'Sempurna', ar: 'تام', en: 'Perfect' },
+  'status.kelebihan': { id: 'Kelebihan (Radd)', ar: 'زيادة (رد)', en: 'Surplus (Radd)' },
+  'status.proporsional': { id: 'Proporsional', ar: 'تناسبي', en: 'Proportional' },
+  'footer.credit': { id: 'Kalkulator Warisan Islam — Faraidh © 2025', ar: 'حاسبة الميراث الإسلامي — الفرائض © ٢٠٢٥', en: 'Islamic Inheritance Calculator — Faraidh © 2025' },
+  'footer.note': { id: 'Hasil bersifat informatif. Konsultasikan dengan ahli faraidh untuk keputusan resmi.', ar: 'النتائج إرشادية. استشر خبير الفرائض للقرارات الرسمية.', en: 'Results are for informative purposes. Consult a faraidh expert for official decisions.' },
+  // Dynamic labels (for JS results)
+  'Suami': { id: 'Suami', ar: 'الزوج', en: 'Husband' },
+  'Istri': { id: 'Istri', ar: 'الزوجة', en: 'Wife' },
+  'Ayah': { id: 'Ayah', ar: 'الأب', en: 'Father' },
+  'Ibu': { id: 'Ibu', ar: 'الأم', en: 'Mother' },
+  'Anak Perempuan': { id: 'Anak Perempuan', ar: 'البنت', en: 'Daughter' },
+  'Anak Laki-laki': { id: 'Anak Laki-laki', ar: 'الابن', en: 'Son' },
+  'Cucu Perempuan': { id: 'Cucu Perempuan', ar: 'بنت الابن', en: 'Granddaughter' },
+  'Cucu Laki-laki': { id: 'Cucu Laki-laki', ar: 'ابن الابن', en: 'Grandson' },
+  'Anak Cucu Laki-laki': { id: 'Anak Cucu Laki-laki', ar: 'ابن ابن الابن', en: 'Great-grandson' },
+  'Saudari Kandung': { id: 'Saudari Kandung', ar: 'الأخت الشقيقة', en: 'Full Sister' },
+  'Saudara Kandung': { id: 'Saudara Kandung', ar: 'الأخ الشقيق', en: 'Full Brother' },
+  'Saudari Seayah': { id: 'Saudari Seayah', ar: 'الأخت لأب', en: 'Consanguine Sister' },
+  'Saudara Seayah': { id: 'Saudara Seayah', ar: 'الأخ لأب', en: 'Consanguine Brother' },
+  'Saudara Seibu': { id: 'Saudara Seibu', ar: 'الأخ لأم', en: 'Uterine Brother' },
+  'Saudari Seibu': { id: 'Saudari Seibu', ar: 'الأخت لأم', en: 'Uterine Sister' },
+  'Paman Kandung': { id: 'Paman Kandung', ar: 'العم الشقيق', en: 'Full Paternal Uncle' },
+  'Paman Seayah': { id: 'Paman Seayah', ar: 'العم لأب', en: 'Consanguine Paternal Uncle' },
+  'Anak Paman Kandung': { id: 'Anak Paman Kandung', ar: 'ابن العم الشقيق', en: 'Son of Full Paternal Uncle' },
+  'Cucu Paman Kandung': { id: 'Cucu Paman Kandung', ar: 'ابن ابن العم الشقيق', en: 'Grandson of Full Paternal Uncle' },
+  'Anak Paman Seayah': { id: 'Anak Paman Seayah', ar: 'ابن العم لأب', en: 'Son of Consanguine Paternal Uncle' },
+  'Cucu Paman Seayah': { id: 'Cucu Paman Seayah', ar: 'ابن ابن العم لأب', en: 'Grandson of Consanguine Paternal Uncle' },
+  'Anak Saudara Seayah': { id: 'Anak Sdr Seayah', ar: 'ابن الأخ لأب', en: 'Son of Consanguine Brother' },
+  'Saudara/i Seibu (terhalang)': { id: 'Sdr/i Seibu (terhalang)', ar: 'محجوب (الأخ لأم)', en: 'Uterine Sibling (blocked)' },
+};
+
+let currentLang = localStorage.getItem('warisan-lang') || 'id';
+
+function t(key) {
+  return (TRANS[key] && TRANS[key][currentLang]) || key;
+}
+
+function switchLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('warisan-lang', lang);
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.documentElement.lang = lang;
+  document.documentElement.dir = LANG[lang].dir;
+  document.body.classList.toggle('rtl', lang === 'ar');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  const hasilSection = document.getElementById('hasilSection');
+  if (hasilSection.classList.contains('show')) {
+    hitungWarisan();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  switchLang(currentLang);
+});
+
+// ─── Toggle Kategori ───
+function toggleKategori(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.arrow');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+// ─── Helper: Greatest Common Divisor ───
+function gcd(a, b) {
+  if (!b) return a;
+  return gcd(b, a % b);
+}
+
+// ─── Helper: Least Common Multiple ───
+function lcm(a, b) {
+  if (!a || !b) return a || b;
+  return (a * b) / gcd(a, b);
+}
+
+// ─── Class: Fraction ───
+class Fraction {
+  constructor(num, den = 1) {
+    if (den < 0) { num = -num; den = -den; }
+    if (typeof num === 'number' && !Number.isInteger(num)) {
+      const s = num.toString();
+      if (s.includes('.')) {
+        const p = s.split('.')[1].length;
+        const d = Math.pow(10, p);
+        num = Math.round(num * d);
+        den = d;
+      }
+    }
+    this.num = Math.round(num);
+    this.den = Math.round(den);
+    this.reduce();
+  }
+  reduce() {
+    if (this.den < 0) { this.num = -this.num; this.den = -this.den; }
+    if (this.num === 0) { this.den = 1; return; }
+    const g = gcd(Math.abs(this.num), Math.abs(this.den));
+    this.num /= g; this.den /= g;
+  }
+  add(other) {
+    const d = lcm(this.den, other.den);
+    return new Fraction(this.num * (d/this.den) + other.num * (d/other.den), d);
+  }
+  sub(other) {
+    const d = lcm(this.den, other.den);
+    return new Fraction(this.num * (d/this.den) - other.num * (d/other.den), d);
+  }
+  mul(other) {
+    return new Fraction(this.num * other.num, this.den * other.den);
+  }
+  div(other) {
+    return new Fraction(this.num * other.den, this.den * other.num);
+  }
+  valueOf() { return this.num / this.den; }
+  toString() {
+    if (this.den === 1) return `${this.num}`;
+    return `${this.num}/${this.den}`;
+  }
+  toDecimal(places = 4) {
+    return (this.num / this.den).toFixed(places);
+  }
+  clone() { return new Fraction(this.num, this.den); }
+  isZero() { return this.num === 0; }
+  isOne() { return this.num === this.den; }
+}
+
+// ─── Main Calculation ───
+function hitungWarisan() {
+  const gender = document.querySelector('input[name="gender"]:checked').value;
+  const btn = document.getElementById('btnHitung');
+  btn.disabled = true;
+  btn.textContent = '⏳ Menghitung...';
+
+  // Gunakan setTimeout agar UI tetap responsif
+  setTimeout(() => {
+    try {
+      const result = kalkulasi(gender);
+      tampilkanHasil(result);
+    } catch(e) {
+      console.error(e);
+      document.getElementById('hasilDaftar').innerHTML =
+        `<div class="empty-result"><div class="icon">⚠️</div><p>Terjadi kesalahan: ${e.message}</p></div>`;
+    }
+    btn.disabled = false;
+    btn.textContent = '📊 Hitung Pembagian Warisan';
+  }, 100);
+}
+
+// ─── Read all inputs ───
+function bacaInput() {
+  return {
+    anakPerempuan:  parseInt(document.getElementById('anak-perempuan').value) || 0,
+    anakLaki:       parseInt(document.getElementById('anak-laki').value) || 0,
+    cucuPerempuan:  parseInt(document.getElementById('cucu-perempuan').value) || 0,
+    cucuLaki:       parseInt(document.getElementById('cucu-laki').value) || 0,
+    anakCucuLaki:   parseInt(document.getElementById('anak-cucu-laki').value) || 0,
+    suami:          parseInt(document.getElementById('suami').value) || 0,
+    istri:          parseInt(document.getElementById('istri').value) || 0,
+    ayah:           parseInt(document.getElementById('ayah').value) || 0,
+    ibu:            parseInt(document.getElementById('ibu').value) || 0,
+    saudariKandung: parseInt(document.getElementById('saudari-kandung').value) || 0,
+    saudaraKandung: parseInt(document.getElementById('saudara-kandung').value) || 0,
+    saudariSeayah:  parseInt(document.getElementById('saudari-seayah').value) || 0,
+    saudaraSeayah:  parseInt(document.getElementById('saudara-seayah').value) || 0,
+    saudariSeibu:   parseInt(document.getElementById('saudari-seibu').value) || 0,
+    saudaraSeibu:   parseInt(document.getElementById('saudara-seibu').value) || 0,
+    pamanKandung:   parseInt(document.getElementById('paman-kandung').value) || 0,
+    pamanSeayah:    parseInt(document.getElementById('paman-seayah').value) || 0,
+    anakPamanKandung:   parseInt(document.getElementById('anak-paman-kandung').value) || 0,
+    cucuPamanKandung:   parseInt(document.getElementById('cucu-paman-kandung').value) || 0,
+    anakPamanSeayah:    parseInt(document.getElementById('anak-paman-seayah').value) || 0,
+    cucuPamanSeayah:    parseInt(document.getElementById('cucu-paman-seayah').value) || 0,
+    anakSaudaraSeayah:  parseInt(document.getElementById('anak-saudara-seayah').value) || 0,
+  };
+}
+
+// ─── Core Faraidh Logic ───
+function kalkulasi(gender) {
+  const d = bacaInput();
+
+  // ─── Cek apakah ada anak/cucu laki-laki (untuk 'awl dan blocking) ───
+  const adaAnakLaki = d.anakLaki > 0;
+  const adaCucuLaki = d.cucuLaki > 0;
+  const adaAnakCucuLaki = d.anakCucuLaki > 0;
+  const adaKeturunanLaki = adaAnakLaki || adaCucuLaki || adaAnakCucuLaki;
+
+  const adaAnakPerempuan = d.anakPerempuan > 0;
+  const adaCucuPerempuan = d.cucuPerempuan > 0;
+  const adaAnak = (d.anakPerempuan + d.anakLaki) > 0;
+  const adaCucu = (d.cucuPerempuan + d.cucuLaki) > 0;
+  const adaAnakCucu = (d.anakPerempuan + d.anakLaki + d.cucuPerempuan + d.cucuLaki + d.anakCucuLaki) > 0;
+
+  // ─── Cek keberadaan ahli waris ───
+  const adaSuami = d.suami > 0;
+  const adaIstri = d.istri > 0;
+  const adaPash = d.saudaraKandung > 0 || d.saudariKandung > 0;
+  const adaCons = d.saudaraSeayah > 0 || d.saudariSeayah > 0;
+  const adaUter = d.saudaraSeibu > 0 || d.saudariSeibu > 0;
+
+  // ─── Tentukan Asabah ───
+  // Kelompok asabah berdasarkan prioritas
+  const asabahGroups = [];
+
+  // Group 1: Anak laki-laki (dan keturunannya)
+  if (d.anakLaki > 0) {
+    asabahGroups.push({ type: 'anakLaki', count: d.anakLaki, label: 'Anak Laki-laki', withFemale: d.anakPerempuan });
+  } else if (d.cucuLaki > 0) {
+    asabahGroups.push({ type: 'cucuLaki', count: d.cucuLaki, label: 'Cucu Laki-laki', withFemale: d.cucuPerempuan });
+  } else if (d.anakCucuLaki > 0) {
+    asabahGroups.push({ type: 'anakCucuLaki', count: d.anakCucuLaki, label: 'Anak Cucu Laki-laki', withFemale: 0 });
+  }
+
+  // Group 2: Ayah (asabah jika tidak ada anak laki-laki/cucu laki-laki)
+  if (d.ayah > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki) {
+    asabahGroups.push({ type: 'ayah', count: d.ayah, label: 'Ayah', withFemale: 0 });
+  }
+
+  // Group 3: Saudara kandung
+  if (d.saudaraKandung > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !d.ayah) {
+    asabahGroups.push({ type: 'saudaraKandung', count: d.saudaraKandung, label: 'Saudara Kandung', withFemale: d.saudariKandung });
+  }
+
+  // Group 4: Saudara seayah
+  if (d.saudaraSeayah > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !d.saudaraKandung && !d.ayah) {
+    asabahGroups.push({ type: 'saudaraSeayah', count: d.saudaraSeayah, label: 'Saudara Seayah', withFemale: d.saudariSeayah });
+  }
+
+  // Group 5: Paman kandung
+  if (d.pamanKandung > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !d.saudaraKandung && !d.saudaraSeayah && !d.ayah) {
+    asabahGroups.push({ type: 'pamanKandung', count: d.pamanKandung, label: 'Paman Kandung', withFemale: 0 });
+  }
+
+  // Group 6: Paman seayah
+  if (d.pamanSeayah > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !d.saudaraKandung && !d.saudaraSeayah && !d.pamanKandung && !d.ayah) {
+    asabahGroups.push({ type: 'pamanSeayah', count: d.pamanSeayah, label: 'Paman Seayah', withFemale: 0 });
+  }
+
+  // Group 7: Anak paman kandung
+  if (d.anakPamanKandung > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !d.saudaraKandung && !d.saudaraSeayah && !d.pamanKandung && !d.pamanSeayah && !d.ayah) {
+    asabahGroups.push({ type: 'anakPamanKandung', count: d.anakPamanKandung, label: 'Anak Paman Kandung', withFemale: 0 });
+  }
+
+  // Group 8: Cucu paman kandung
+  if (d.cucuPamanKandung > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !d.saudaraKandung && !d.saudaraSeayah && !d.pamanKandung && !d.pamanSeayah && !d.anakPamanKandung && !d.ayah) {
+    asabahGroups.push({ type: 'cucuPamanKandung', count: d.cucuPamanKandung, label: 'Cucu Paman Kandung', withFemale: 0 });
+  }
+
+  // Group 9: Anak paman seayah
+  if (d.anakPamanSeayah > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !d.saudaraKandung && !d.saudaraSeayah && !d.pamanKandung && !d.pamanSeayah && !d.anakPamanKandung && !d.cucuPamanKandung && !d.ayah) {
+    asabahGroups.push({ type: 'anakPamanSeayah', count: d.anakPamanSeayah, label: 'Anak Paman Seayah', withFemale: 0 });
+  }
+
+  // Group 10: Cucu paman seayah
+  if (d.cucuPamanSeayah > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !d.saudaraKandung && !d.saudaraSeayah && !d.pamanKandung && !d.pamanSeayah && !d.anakPamanKandung && !d.cucuPamanKandung && !d.anakPamanSeayah && !d.ayah) {
+    asabahGroups.push({ type: 'cucuPamanSeayah', count: d.cucuPamanSeayah, label: 'Cucu Paman Seayah', withFemale: 0 });
+  }
+
+  // Group 11: Anak saudara seayah
+  if (d.anakSaudaraSeayah > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !d.saudaraKandung && !d.saudaraSeayah && !d.pamanKandung && !d.pamanSeayah && !d.anakPamanKandung && !d.cucuPamanKandung && !d.anakPamanSeayah && !d.cucuPamanSeayah && !d.ayah) {
+    asabahGroups.push({ type: 'anakSaudaraSeayah', count: d.anakSaudaraSeayah, label: 'Anak Saudara Seayah', withFemale: 0 });
+  }
+
+  // ─── Fixed Shares (Ashabul Furudh) ───
+  // We'll collect fixed shares, then distribute asabah residue
+
+  let shares = {}; // { label: Fraction }
+  let totalFixed = new Fraction(0);
+
+  // Helper to track share info for display
+  let resultRows = [];
+
+  function addShare(key, label, count, sharePerPerson, isFixed = true) {
+    if (count <= 0) return;
+    const total = sharePerPerson.mul(new Fraction(count));
+    shares[key] = total;
+    totalFixed = totalFixed.add(total);
+    resultRows.push({
+      label,
+      count,
+      sharePerPerson,
+      total,
+      isFixed,
+      persen: 0
+    });
+  }
+
+  // ─── 1. Suami ───
+  if (adaSuami && gender === 'female') {
+    // Suami: 1/2 jika tidak ada anak/cucu, 1/4 jika ada
+    const bagian = adaAnakCucu ? new Fraction(1,4) : new Fraction(1,2);
+    addShare('suami', 'Suami', d.suami, bagian);
+  }
+
+  // ─── 2. Istri ───
+  if (adaIstri && gender === 'male') {
+    // Istri: 1/4 jika tidak ada anak/cucu, 1/8 jika ada (dibagi rata)
+    const bagianKolektif = adaAnakCucu ? new Fraction(1,8) : new Fraction(1,4);
+    const perIstri = bagianKolektif.div(new Fraction(d.istri));
+    addShare('istri', 'Istri', d.istri, perIstri);
+  }
+
+  // ─── 3. Ayah ───
+  if (d.ayah > 0) {
+    if (adaAnakLaki || adaCucuLaki || adaAnakCucuLaki) {
+      // Ada anak laki-laki ke bawah → ayah dapat 1/6 (fixed), sisa untuk anak laki
+      addShare('ayah', 'Ayah', 1, new Fraction(1,6));
+    } else if (adaAnakPerempuan || adaCucuPerempuan) {
+      // Ada anak perempuan (tanpa anak laki) → ayah 1/6 (fixed) + sisa sebagai asabah
+      addShare('ayah', 'Ayah', 1, new Fraction(1,6));
+      // Sisa akan diambil sebagai asabah dari kelompok ayah
+    } else {
+      // Tidak ada anak sama sekali → ayah sebagai asabah (dari kelompok asabah)
+      // Tidak ada fixed share, nanti dapat dari asabah
+    }
+  }
+
+  // ─── 4. Ibu ───
+  if (d.ibu > 0) {
+    const totalSibling = d.saudaraKandung + d.saudariKandung + d.saudaraSeayah + d.saudariSeayah + d.saudaraSeibu + d.saudariSeibu;
+    if (adaAnakCucu || totalSibling >= 2) {
+      // Ada anak/cucu atau 2+ saudara → ibu 1/6
+      addShare('ibu', 'Ibu', 1, new Fraction(1,6));
+    } else {
+      // Tidak ada anak dan kurang dari 2 saudara
+      // Cek Umariyyatain: jika ada suami/istri dan ayah, ibu 1/3 dari sisa
+      const adaPasangan = (adaSuami && gender === 'female') || (adaIstri && gender === 'male');
+      if (adaPasangan && d.ayah > 0) {
+        // Masalah Umariyyatain
+        let spouseShare;
+        if (adaSuami && gender === 'female') {
+          spouseShare = adaAnakCucu ? new Fraction(1,4) : new Fraction(1,2);
+        } else {
+          spouseShare = adaAnakCucu ? new Fraction(1,8) : new Fraction(1,4);
+        }
+        const remainder = new Fraction(1).sub(spouseShare);
+        const ibuShare = remainder.mul(new Fraction(1,3));
+        addShare('ibu', 'Ibu', 1, ibuShare);
+      } else {
+        // Normal: ibu 1/3
+        addShare('ibu', 'Ibu', 1, new Fraction(1,3));
+      }
+    }
+  }
+
+  // ─── 5. Anak Perempuan ───
+  if (d.anakPerempuan > 0) {
+    if (d.anakLaki > 0) {
+      // Bersama anak laki-laki sebagai asabah (2:1). Bagian fixed = 0, semua lewat asabah
+      // Tapi kita perlu info untuk ditampilkan
+      resultRows.push({
+        label: 'Anak Perempuan',
+        count: d.anakPerempuan,
+        sharePerPerson: new Fraction(0),
+        total: new Fraction(0),
+        isFixed: false,
+        isAsabahWith: true,
+        persen: 0
+      });
+    } else {
+      // Hanya anak perempuan (tanpa anak laki-laki)
+      if (d.anakPerempuan === 1) {
+        addShare('anakPerempuan', 'Anak Perempuan', 1, new Fraction(1,2));
+      } else {
+        addShare('anakPerempuan', 'Anak Perempuan', d.anakPerempuan, new Fraction(2,3).div(new Fraction(d.anakPerempuan)));
+      }
+    }
+  }
+
+  // ─── 6. Cucu Perempuan ───
+  if (d.cucuPerempuan > 0 && !adaAnakLaki) {
+    const sudahDapatAnakPerempuan = d.anakPerempuan > 0;
+    if (sudahDapatAnakPerempuan) {
+      if (d.anakPerempuan === 1 && d.anakLaki === 0) {
+        // Satu anak perempuan dapat 1/2, satu cucu perempuan dapat 1/6 (melengkapi 2/3)
+        // Atau bisa lebih dari satu cucu perempuan, 1/6 dibagi rata
+        const totalCucu = d.cucuPerempuan;
+        const bagianCucu = new Fraction(1,6).div(new Fraction(totalCucu));
+        addShare('cucuPerempuan', 'Cucu Perempuan', d.cucuPerempuan, bagianCucu);
+      } else if (d.anakPerempuan >= 2) {
+        // 2+ anak perempuan sudah mendapat 2/3, cucu perempuan terhalang (mahjub)
+        // Tidak mendapat bagian
+        resultRows.push({
+          label: 'Cucu Perempuan (terhalang)',
+          count: d.cucuPerempuan,
+          sharePerPerson: new Fraction(0),
+          total: new Fraction(0),
+          isFixed: false,
+          isMahjub: true,
+          persen: 0
+        });
+      }
+    } else {
+      // Tidak ada anak perempuan
+      if (d.cucuLaki > 0) {
+        // Bersama cucu laki-laki sebagai asabah (2:1)
+        resultRows.push({
+          label: 'Cucu Perempuan',
+          count: d.cucuPerempuan,
+          sharePerPerson: new Fraction(0),
+          total: new Fraction(0),
+          isFixed: false,
+          isAsabahWith: true,
+          persen: 0
+        });
+      } else {
+        // Hanya cucu perempuan
+        if (d.cucuPerempuan === 1) {
+          addShare('cucuPerempuan', 'Cucu Perempuan', 1, new Fraction(1,2));
+        } else {
+          addShare('cucuPerempuan', 'Cucu Perempuan', d.cucuPerempuan, new Fraction(2,3).div(new Fraction(d.cucuPerempuan)));
+        }
+      }
+    }
+  } else if (d.cucuPerempuan > 0 && adaAnakLaki) {
+    resultRows.push({
+      label: 'Cucu Perempuan (terhalang anak laki-laki)',
+      count: d.cucuPerempuan,
+      sharePerPerson: new Fraction(0),
+      total: new Fraction(0),
+      isFixed: false,
+      isMahjub: true,
+      persen: 0
+    });
+  }
+
+  // ─── 7. Kakek tidak ada dalam daftar ───
+
+  // ─── 8. Saudari Kandung ───
+  // Terhalang oleh: ayah, anak laki-laki, cucu laki-laki
+  if (d.saudariKandung > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !d.ayah) {
+    if (d.saudaraKandung > 0) {
+      // Bersama saudara kandung sebagai asabah (2:1)
+      resultRows.push({
+        label: 'Saudari Kandung',
+        count: d.saudariKandung,
+        sharePerPerson: new Fraction(0),
+        total: new Fraction(0),
+        isFixed: false,
+        isAsabahWith: true,
+        persen: 0
+      });
+    } else {
+      if (d.saudariKandung === 1) {
+        addShare('saudariKandung', 'Saudari Kandung', 1, new Fraction(1,2));
+      } else {
+        addShare('saudariKandung', 'Saudari Kandung', d.saudariKandung, new Fraction(2,3).div(new Fraction(d.saudariKandung)));
+      }
+    }
+  } else if (d.saudariKandung > 0 && (adaAnakLaki || adaCucuLaki || adaAnakCucuLaki || d.ayah)) {
+    resultRows.push({
+      label: 'Saudari Kandung (terhalang)',
+      count: d.saudariKandung,
+      sharePerPerson: new Fraction(0),
+      total: new Fraction(0),
+      isFixed: false,
+      isMahjub: true,
+      persen: 0
+    });
+  }
+
+  // ─── 9. Saudara Kandung ─── (asabah, sudah masuk group)
+
+  // ─── 10. Saudari Seayah ───
+  // Terhalang oleh: ayah, anak laki-laki, cucu laki-laki, 2+ saudari kandung, saudara kandung
+  if (d.saudariSeayah > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !d.saudaraKandung && !d.ayah) {
+    // Cek apakah terhalang 2+ saudari kandung
+    const saudariKandungDuaLebih = d.saudariKandung >= 2;
+
+    if (d.saudariKandung === 1) {
+      // Satu saudari kandung mendapat 1/2, saudari seayah mendapat 1/6
+      const totalSaudariSeayah = d.saudariSeayah;
+      const bagian = new Fraction(1,6).div(new Fraction(totalSaudariSeayah));
+      addShare('saudariSeayah', 'Saudari Seayah', d.saudariSeayah, bagian);
+    } else if (saudariKandungDuaLebih) {
+      // Terhalang
+      resultRows.push({
+        label: 'Saudari Seayah (terhalang 2+ saudari kandung)',
+        count: d.saudariSeayah,
+        sharePerPerson: new Fraction(0),
+        total: new Fraction(0),
+        isFixed: false,
+        isMahjub: true,
+        persen: 0
+      });
+    } else {
+      // Tidak ada saudari kandung
+      if (d.saudaraSeayah > 0) {
+        // Bersama saudara seayah sebagai asabah
+        resultRows.push({
+          label: 'Saudari Seayah',
+          count: d.saudariSeayah,
+          sharePerPerson: new Fraction(0),
+          total: new Fraction(0),
+          isFixed: false,
+          isAsabahWith: true,
+          persen: 0
+        });
+      } else {
+        if (d.saudariSeayah === 1) {
+          addShare('saudariSeayah', 'Saudari Seayah', 1, new Fraction(1,2));
+        } else {
+          addShare('saudariSeayah', 'Saudari Seayah', d.saudariSeayah, new Fraction(2,3).div(new Fraction(d.saudariSeayah)));
+        }
+      }
+    }
+  } else if (d.saudariSeayah > 0 && (adaAnakLaki || adaCucuLaki || adaAnakCucuLaki || d.saudaraKandung || d.ayah)) {
+    resultRows.push({
+      label: 'Saudari Seayah (terhalang)',
+      count: d.saudariSeayah,
+      sharePerPerson: new Fraction(0),
+      total: new Fraction(0),
+      isFixed: false,
+      isMahjub: true,
+      persen: 0
+    });
+  }
+
+  // ─── 11. Saudara Seayah ─── (asabah, masuk group)
+
+  // ─── 12. Saudari/Saudara Seibu ───
+  // Terhalang oleh: anak, cucu, ayah
+  // Masing-masing mendapat 1/6 jika sendiri, 1/3 total jika 2+ (dibagi rata)
+  const totalSeibu = d.saudariSeibu + d.saudaraSeibu;
+  if (totalSeibu > 0 && !adaAnakLaki && !adaCucuLaki && !adaAnakCucuLaki && !adaAnakPerempuan && !adaCucuPerempuan && !d.ayah) {
+    if (totalSeibu === 1) {
+      // Satu orang, baik laki atau perempuan, dapat 1/6
+      if (d.saudaraSeibu === 1) {
+        addShare('saudaraSeibu', 'Saudara Seibu', 1, new Fraction(1,6));
+      } else {
+        addShare('saudariSeibu', 'Saudari Seibu', 1, new Fraction(1,6));
+      }
+    } else {
+      // 2+ orang, total 1/3 dibagi rata
+      const bagianPerOrang = new Fraction(1,3).div(new Fraction(totalSeibu));
+      if (d.saudaraSeibu > 0) {
+        addShare('saudaraSeibu', 'Saudara Seibu', d.saudaraSeibu, bagianPerOrang);
+      }
+      if (d.saudariSeibu > 0) {
+        addShare('saudariSeibu', 'Saudari Seibu', d.saudariSeibu, bagianPerOrang);
+      }
+    }
+  } else if (totalSeibu > 0) {
+    resultRows.push({
+      label: 'Saudara/i Seibu (terhalang)',
+      count: totalSeibu,
+      sharePerPerson: new Fraction(0),
+      total: new Fraction(0),
+      isFixed: false,
+      isMahjub: true,
+      persen: 0
+    });
+  }
+
+  // ─── Hitung total fixed shares ───
+  totalFixed = new Fraction(0);
+  for (const row of resultRows) {
+    if (row.isFixed) {
+      totalFixed = totalFixed.add(row.total);
+    }
+  }
+
+  // ─── Distribusi Asabah (Residue) ───
+  const satu = new Fraction(1);
+  let residue = satu.sub(totalFixed);
+
+  // Hitung total fixed fraction untuk display
+  const totalFixedDisplay = totalFixed.clone();
+
+  // Jika residue negatif (terjadi 'awl), kita perlu lakukan 'awl
+  if (residue.num < 0) {
+    // 'awl: semua bagian dikurangi proporsional
+    // Kita akan menghitung ulang dengan asal masalah baru
+    // Collect all denominators
+    let dens = [];
+    for (const row of resultRows) {
+      if (row.isFixed && !row.total.isZero()) {
+        dens.push(row.total.den);
+      }
+    }
+    if (dens.length === 0) dens = [1];
+    let asl = dens.reduce((a,b) => lcm(a,b), 1);
+    // Hitung total pembilang
+    let totalNumerator = 0;
+    for (const row of resultRows) {
+      if (row.isFixed && !row.total.isZero()) {
+        totalNumerator += row.total.num * (asl / row.total.den);
+      }
+    }
+    // 'awl: asal masalah diperbesar dari asl menjadi totalNumerator
+    const aslAwl = totalNumerator;
+    // Sekarang setiap bagian = (num_original * asl / den_original) / aslAwl
+    for (const row of resultRows) {
+      if (row.isFixed && !row.total.isZero()) {
+        const originalNum = row.total.num * (asl / row.total.den);
+        row.total = new Fraction(originalNum, aslAwl);
+        row.sharePerPerson = row.total.div(new Fraction(row.count));
+        row.isAwl = true;
+      }
+    }
+    residue = new Fraction(0);
+    totalFixed = new Fraction(1);
+  }
+
+  // ─── Distribute asabah ───
+  if (!residue.isZero() && asabahGroups.length > 0) {
+    const group = asabahGroups[0];
+    // Total bagian asabah, memperhitungkan perempuan (2:1)
+    const maleCount = group.count;
+    const femaleCount = group.withFemale || 0;
+    // Setiap laki = 2 bagian, setiap perempuan = 1 bagian
+    const totalShares = maleCount * 2 + femaleCount;
+    if (totalShares > 0) {
+      const perShare = residue.div(new Fraction(totalShares));
+      // Cari row yang perlu diisi
+      if (group.withFemale && group.withFemale > 0) {
+        // Ada perempuan yang jadi asabah bersama laki
+        const maleTotal = perShare.mul(new Fraction(2)).mul(new Fraction(maleCount));
+        const femaleTotal = perShare.mul(new Fraction(femaleCount));
+        // Update atau tambah row untuk laki
+        let foundMale = false, foundFemale = false;
+        for (const row of resultRows) {
+          if (row.label === group.label && !row.isFixed) {
+            row.sharePerPerson = perShare.mul(new Fraction(2));
+            row.total = maleTotal;
+            row.isAsabah = true;
+            foundMale = true;
+          }
+          // Cari female partner
+          const femaleLabel = group.type === 'anakLaki' ? 'Anak Perempuan' :
+                              group.type === 'cucuLaki' ? 'Cucu Perempuan' :
+                              group.type === 'saudaraKandung' ? 'Saudari Kandung' :
+                              group.type === 'saudaraSeayah' ? 'Saudari Seayah' : null;
+          if (femaleLabel && row.label === femaleLabel && !row.isFixed) {
+            row.sharePerPerson = perShare;
+            row.total = perShare.mul(new Fraction(group.withFemale));
+            row.isAsabah = true;
+            foundFemale = true;
+          }
+        }
+        if (!foundMale) {
+          resultRows.push({
+            label: group.label,
+            count: maleCount,
+            sharePerPerson: perShare.mul(new Fraction(2)),
+            total: maleTotal,
+            isFixed: false,
+            isAsabah: true,
+            persen: 0
+          });
+        }
+        if (!foundFemale && femaleLabel) {
+          resultRows.push({
+            label: femaleLabel,
+            count: group.withFemale,
+            sharePerPerson: perShare,
+            total: femaleTotal,
+            isFixed: false,
+            isAsabah: true,
+            persen: 0
+          });
+        }
+      } else {
+        // Hanya laki-laki
+        const totalAsabah = perShare.mul(new Fraction(2)).mul(new Fraction(maleCount));
+        let found = false;
+        for (const row of resultRows) {
+          if (row.label === group.label && !row.isFixed) {
+            row.sharePerPerson = perShare.mul(new Fraction(2));
+            row.total = totalAsabah;
+            row.isAsabah = true;
+            found = true;
+          }
+        }
+        if (!found) {
+          resultRows.push({
+            label: group.label,
+            count: maleCount,
+            sharePerPerson: perShare.mul(new Fraction(2)),
+            total: totalAsabah,
+            isFixed: false,
+            isAsabah: true,
+            persen: 0
+          });
+        }
+      }
+    }
+    residue = new Fraction(0);
+  } else if (!residue.isZero() && asabahGroups.length === 0) {
+    // Tidak ada asabah → radd (return surplus ke ahli waris selain suami/istri)
+    // Hitung total bagian selain suami/istri
+    let nonSpouseTotal = new Fraction(0);
+    let nonSpouseRows = [];
+    for (const row of resultRows) {
+      if (row.isFixed && row.total.num > 0 && row.label !== 'Suami' && row.label !== 'Istri') {
+        nonSpouseTotal = nonSpouseTotal.add(row.total);
+        nonSpouseRows.push(row);
+      }
+    }
+    if (nonSpouseTotal.num > 0) {
+      // Bagi residue secara proporsional
+      for (const row of nonSpouseRows) {
+        const proporsi = row.total.div(nonSpouseTotal);
+        const tambahan = residue.mul(proporsi);
+        row.total = row.total.add(tambahan);
+        row.sharePerPerson = row.total.div(new Fraction(row.count));
+        row.isRadd = true;
+      }
+      residue = new Fraction(0);
+    }
+  }
+
+  // ─── Hitung persentase ───
+  // Cari total seluruh bagian (harus 1)
+  let totalAll = new Fraction(0);
+  for (const row of resultRows) {
+    if (row.total && row.total.num > 0) {
+      totalAll = totalAll.add(row.total);
+    }
+  }
+  for (const row of resultRows) {
+    if (row.total && totalAll.num > 0) {
+      row.persen = (row.total.num / row.total.den) / (totalAll.num / totalAll.den) * 100;
+    }
+  }
+
+  // ─── Hitung asal masalah untuk display ───
+  let asalMasalah = 1;
+  {
+    let dens = [];
+    for (const row of resultRows) {
+      if (row.total && row.total.num > 0) {
+        dens.push(row.total.den);
+      }
+    }
+    if (dens.length > 0) {
+      asalMasalah = dens.reduce((a,b) => lcm(a,b), 1);
+    }
+  }
+
+  // ─── Tentukan status ───
+  let status = '☑️ ' + (totalAll.isOne() ? 'Sempurna' : totalAll.num < totalAll.den ? 'Kelebihan (Radd)' : 'Proporsional');
+  if (totalAll.num > totalAll.den) status = '⚠️ ' + totalAll.toString() + ' (Aul / ' + (totalAll.num / totalAll.den * 100).toFixed(1) + '%)';
+  // Translate status labels
+  status = status.replace('Sempurna', t('status.sempurna')).replace('Kelebihan (Radd)', t('status.kelebihan')).replace('Proporsional', t('status.proporsional'));
+
+  // ─── Cek apakah ada yang terhalang sama sekali ───
+  // Filter hanya yang dapat bagian
+  const rowsWithShare = resultRows.filter(r => r.total && r.total.num > 0);
+
+  return {
+    rows: resultRows,
+    rowsWithShare,
+    totalFixed: totalFixedDisplay,
+    totalAll,
+    asalMasalah,
+    status,
+  };
+}
+
+// ─── Tampilkan Hasil ───
+function tampilkanHasil(result) {
+  const section = document.getElementById('hasilSection');
+  section.classList.add('show');
+
+  document.getElementById('totalFraction').textContent = result.totalAll.toString();
+  document.getElementById('asalMasalah').textContent = result.asalMasalah;
+  document.getElementById('statusBagian').textContent = result.status;
+
+  const daftar = document.getElementById('hasilDaftar');
+
+  if (result.rowsWithShare.length === 0 && result.rows.every(r => r.isMahjub || r.total.isZero())) {
+    daftar.innerHTML = `<div class="empty-result"><div class="icon">📭</div><p>Tidak ada ahli waris yang berhak menerima bagian. Periksa kembali data yang dimasukkan.</p></div>`;
+    return;
+  }
+
+  // Urutkan: yang dapat bagian dulu, baru yang terhalang
+  const sorted = [...result.rows];
+  sorted.sort((a, b) => {
+    const aHas = a.total && a.total.num > 0 ? 1 : 0;
+    const bHas = b.total && b.total.num > 0 ? 1 : 0;
+    if (aHas !== bHas) return bHas - aHas;
+    // Untuk yang punya bagian, urutkan dari persentase terbesar
+    return b.persen - a.persen;
+  });
+
+  let html = '';
+  for (const row of sorted) {
+    const hasShare = row.total && row.total.num > 0;
+    const isMahjub = row.isMahjub;
+    const isAwl = row.isAwl;
+    const isRadd = row.isRadd;
+    const isAsabah = row.isAsabah || row.isAsabahWith;
+
+    let shareText, barWidth, shareClass, barClass;
+    if (hasShare) {
+      shareText = `${row.total.toString()} (${row.persen.toFixed(1)}%)`;
+      if (row.count > 1 && row.sharePerPerson.num > 0) {
+        shareText += `<span class="detail">@ ${row.sharePerPerson.toString()} per orang</span>`;
+      }
+      barWidth = Math.max(row.persen, 2);
+      shareClass = '';
+      barClass = row.isAwl ? 'orange' : row.isRadd ? 'teal' : '';
+    } else if (isMahjub) {
+      shareText = t('result.mahjub');
+      barWidth = 0;
+      shareClass = 'zero';
+      barClass = '';
+    } else {
+      shareText = '—';
+      barWidth = 0;
+      shareClass = 'zero';
+      barClass = '';
+    }
+
+    // Translate label, handling '(terhalang ...)' suffix
+    let namePart;
+    if (isMahjub) {
+      const parenIdx = row.label.indexOf('(terhalang');
+      if (parenIdx > 0) {
+        const baseName = row.label.substring(0, parenIdx).trim();
+        namePart = t(baseName) + ' (' + t('result.mahjub').toLowerCase() + ')';
+      } else {
+        namePart = t(row.label);
+      }
+    } else {
+      namePart = t(row.label);
+    }
+    const countText = row.count > 0 ? `<span class="jml">(${row.count} ${t('sub.count')})</span>` : '';
+
+    let badges = '';
+    if (isAwl) badges += ' <span style="font-size:0.7rem;background:#f39c12;color:#fff;padding:1px 8px;border-radius:10px;">Aul</span>';
+    if (isRadd) badges += ' <span style="font-size:0.7rem;background:#16a085;color:#fff;padding:1px 8px;border-radius:10px;">Radd</span>';
+    if (isAsabah) badges += ' <span style="font-size:0.7rem;background:var(--primary);color:#fff;padding:1px 8px;border-radius:10px;">Asabah</span>';
+
+    html += `
+      <div class="row">
+        <div class="name">${namePart} ${countText}${badges}</div>
+        <div class="bar-container">
+          ${barWidth > 0 ? `<div class="bar ${barClass}" style="width:${barWidth}%"></div>` : ''}
+        </div>
+        <div class="share ${shareClass}">${shareText}</div>
+      </div>
+    `;
+  }
+
+  daftar.innerHTML = html;
+
+  // Scroll ke hasil
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+</body>
+</html>
