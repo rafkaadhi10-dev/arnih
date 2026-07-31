@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rafkaadhi10-dev.github.io/arnih/sitemap.xml
