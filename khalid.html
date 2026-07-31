@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khalid Service Komputer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background: #f8fafc;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: #fff;
+        }
+        .logo-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.25s;
+        }
+        .nav-links a:hover { color: #fff; }
+        .nav-cta {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,130,246,0.35); }
+
+        /* Hamburger (mobile) */
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+        .hamburger span { display: block; width: 26px; height: 3px; background: #fff; border-radius: 3px; transition: 0.3s; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: #0f172a;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                url('https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=1920&q=80') center/cover no-repeat;
+            opacity: 0.25;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15,23,42,0.88) 0%, rgba(30,41,59,0.7) 100%);
+        }
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding-top: 100px;
+            padding-bottom: 80px;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+        .hero-content h1 span {
+            background: linear-gradient(135deg, #3b82f6, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-content p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            max-width: 480px;
+        }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(59,130,246,0.4); }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.25s;
+        }
+        .btn-secondary:hover { border-color: #3b82f6; background: rgba(59,130,246,0.1); }
+        .hero-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+        }
+        .hero-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .hero-stat h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .hero-stat p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            margin: 0;
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+        .section-title p {
+            color: #64748b;
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+            color: #3b82f6;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* ===== LAYANAN (SERVICES) ===== */
+        .services { padding: 100px 0; background: #fff; }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+        .service-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+        .service-icon {
+            width: 64px; height: 64px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 1.6rem;
+        }
+        .service-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .service-card p {
+            color: #64748b;
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        /* ===== TENTANG (ABOUT) ===== */
+        .about {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+        }
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .about-text h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .about-text p {
+            color: #475569;
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .about-feature span {
+            color: #3b82f6;
+            font-size: 1.2rem;
+        }
+
+        /* ===== TESTIMONI ===== */
+        .testimonials {
+            padding: 100px 0;
+            background: #fff;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+        .testimonial-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .testimonial-card .stars {
+            color: #f59e0b;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .testimonial-card blockquote {
+            color: #334155;
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-author img {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .testimonial-author strong {
+            font-size: 0.95rem;
+        }
+        .testimonial-author span {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        /* ===== GALERI (GALLERY) ===== */
+        .gallery {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+        .gallery-grid img:hover { transform: scale(1.03); }
+
+        /* ===== CTA ===== */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            text-align: center;
+        }
+        .cta h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .cta p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            max-width: 520px;
+            margin: 0 auto 36px;
+        }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0b1120;
+            padding: 48px 0 24px;
+            color: rgba(255,255,255,0.6);
+        }
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        footer .logo { font-size: 1.1rem; }
+        footer p { font-size: 0.85rem; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px; left: 0; right: 0;
+                background: rgba(15,23,42,0.98);
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.06);
+            }
+
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-content p { margin: 0 auto 32px; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .hero-image img { height: 280px; }
+
+            .about-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+
+            .section-title h2 { font-size: 1.7rem; }
+            .cta h2 { font-size: 1.7rem; }
+        }
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .hero-stats { flex-direction: column; gap: 16px; }
+            .about-features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">💻</div>
+                Khalid Service Komputer
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#testimoni">Testimoni</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#kontak" class="nav-cta">Hubungi</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Solusi <span>Komputer</span> Terpercaya untuk Anda</h1>
+                <p>
+                    Khalid Service Komputer — ahlinya perbaikan, perawatan, dan upgrade PC/Laptop
+                    di kota Anda. Cepat, profesional, dan harga bersahabat.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#kontak" class="btn-primary">📞 Konsultasi Gratis</a>
+                    <a href="#layanan" class="btn-secondary">Lihat Layanan</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <h3>500+</h3>
+                        <p>Pelanggan Puas</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>5+</h3>
+                        <p>Tahun Pengalaman</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>98%</h3>
+                        <p>Tingkat Kepuasan</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&q=80"
+                    alt="Khalid Service Komputer - Perbaikan PC"
+                    loading="lazy"
+                />
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LAYANAN ===== -->
+    <section class="services" id="layanan">
+        <div class="container">
+            <div class="section-title">
+                <span class="section-tag">Layanan</span>
+                <h2>Apa yang Kami Tawarkan</h2>
+                <p>Dari perbaikan ringan hingga overhaul total, kami siap membantu.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Perbaikan PC &amp; Laptop</h3>
+                    <p>Mengatasi hardware rusak, blue screen, mati total, dan berbagai kerusakan lainnya.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧹</div>
+                    <h3>Service &amp; Cleaning</h3>
+                    <p>Bersihkan debu, ganti thermal paste, dan optimalkan sistem pendingin.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⬆️</div>
+                    <h3>Upgrade Komponen</h3>
+                    <p>Tambah RAM, ganti SSD, upgrade GPU, atau prosesor untuk performa maksimal.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🖥️</div>
+                    <h3>Rakit PC</h3>
+                    <p>Rakit PC gaming, desain, atau kantor sesuai kebutuhan dan budget Anda.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💿</div>
+                    <h3>Instalasi Software</h3>
+                    <p>Instal OS, driver, antivirus, software desain, dan aplikasi lainnya.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Jaringan &amp; Internet</h3>
+                    <p>Setting WiFi, jaringan kantor, troubleshooting koneksi, dan instalasi LAN.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TENTANG ===== -->
+    <section class="about" id="tentang">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1531497865145-021f4b9d10e8?w=800&q=80"
+                        alt="Tim Khalid Service Komputer"
+                        loading="lazy"
+                    />
+                </div>
+                <div class="about-text">
+                    <span class="section-tag">Tentang Kami</span>
+                    <h2>Mengapa Memilih Khalid Service?</h2>
+                    <p>
+                        Khalid Service Komputer berdiri sejak 2020 dengan misi memberikan layanan
+                        perbaikan dan perawatan komputer yang <strong>cepat, jujur, dan terjangkau</strong>.
+                        Setiap perangkat ditangani oleh teknisi berpengalaman dengan garansi kepuasan.
+                    </p>
+                    <p>
+                        Kami percaya setiap orang berhak mendapatkan layanan komputer yang transparan —
+                        tanpa biaya tersembunyi, tanpa proses yang berbelit-belit.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature"><span>✅</span> Teknisi Sertifikasi</div>
+                        <div class="about-feature"><span>✅</span> Garansi Service</div>
+                        <div class="about-feature"><span>✅</span> Harga Transparan</div>
+                        <div class="about-feature"><span>✅</span> Cepat &amp; Tepat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONI ===== -->
+    <section class="testimonials" id="testimoni">
+        <div class="container">
+            <div class="section-title">
+                <span class="section-tag">Testimoni</span>
+                <h2>Apa Kata Pelanggan</h2>
+                <p>Kepercayaan mereka adalah kebanggaan kami.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>"Laptop saya mati total, di Khalid Service cuma 2 jam langsung nyala lagi. Harganya juga ramah di kantong. Recommended banget!"</blockquote>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&q=80" alt="Alex" loading="lazy" />
+                        <div>
+                            <strong>Alex Pratama</strong><br />
+                            <span>Mahasiswa</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>"Service-nya bersih dan rapi. Thermal paste diganti, kipas dibersihin, sekarang laptop adem banget. Pasti balik lagi kalau ada masalah."</blockquote>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="Sari" loading="lazy" />
+                        <div>
+                            <strong>Sari Dewi</strong><br />
+                            <span>Desainer Grafis</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>"Rakit PC gaming di sini. Konsultasinya detail, part-nya sesuai budget, dan hasilnya kenceng banget buat main game AAA. Mantap!"</blockquote>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Rizky" loading="lazy" />
+                        <div>
+                            <strong>Rizky Hidayat</strong><br />
+                            <span>Gamer &amp; Streamer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALERI ===== -->
+    <section class="gallery" id="galeri">
+        <div class="container">
+            <div class="section-title">
+                <span class="section-tag">Galeri</span>
+                <h2>Hasil Kerja Kami</h2>
+                <p>Beberapa momen di balik layar bengkel kami.</p>
+            </div>
+            <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=80" alt="Perbaikan PC" loading="lazy" />
+                <img src="https://images.unsplash.com/photo-1531497865145-021f4b9d10e8?w=600&q=80" alt="Workshop komputer" loading="lazy" />
+                <img src="https://images.unsplash.com/photo-1586210579191-33b45c38f20d?w=600&q=80" alt="Komponen PC" loading="lazy" />
+                <img src="https://images.unsplash.com/photo-1597855652697-4e9e7bf5a6e2?w=600&q=80" alt="Service laptop" loading="lazy" />
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Motherboard" loading="lazy" />
+                <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600&q=80" alt="PC setup" loading="lazy" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA / KONTAK ===== -->
+    <section class="cta" id="kontak">
+        <div class="container">
+            <h2>Siap Memperbaiki Komputer Anda? 🚀</h2>
+            <p>
+                Hubungi kami sekarang untuk konsultasi gratis. Tidak ada biaya diagnosis
+                jika Anda memutuskan untuk service di tempat kami.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="btn-primary">
+                    💬 WhatsApp
+                </a>
+                <a href="tel:+6281234567890" class="btn-secondary">
+                    📞 Telepon
+                </a>
+            </div>
+            <p style="margin-top:32px; color: rgba(255,255,255,0.5); font-size:0.9rem;">
+                📍 Jl. Contoh No. 123, Kota Anda &nbsp;|&nbsp; 🕐 Sen–Sab 09:00–20:00
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">💻</div>
+                Khalid Service Komputer
+            </a>
+            <p>&copy; 2025 Khalid Service Komputer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+        // Hamburger toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        // Close menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+    </script>
+
+</body>
+</html>

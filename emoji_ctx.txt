@@ -1,0 +1,84 @@
+--- line 1086 ---
+🛒
+--- line 1094 ---
+<span class="brand-badge reveal reveal-delay-1">✦ New Collection</span>
+--- line 1105 ---
+🛍️ Belanja Sekarang
+--- line 1108 ---
+👀 Lihat Koleksi
+--- line 1130 ---
+dimulai dari apa yang kamu kenakan. ✨
+--- line 1148 ---
+<a href="#" class="btn-order" onclick="addToCart('One set Monica', 'Rp120.000', 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy
+--- line 1149 ---
+<a href="#" class="btn-wa" onclick="handlePesan('One set Monica', 'Rp120.000')">💬 Pesan</a>
+--- line 1160 ---
+<a href="#" class="btn-order" onclick="addToCart('Loose pants mix layering', 'Rp150.000', 'data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gIoSUNDX1BST0ZJTEUAAQEAAAIYYXBwbAQAAABtbnRyUkdCIFhZWiAH5gABAAEAAAAAAABhY3NwQVBQTAAAAABBUFBMAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLWFwcGzs/aOOOIVHw220vU962hgvAAA
+--- line 1161 ---
+<a href="#" class="btn-wa" onclick="handlePesan('Loose pants mix layering', 'Rp150.000')">💬 Pesan</a>
+--- line 1172 ---
+<a href="#" class="btn-order" onclick="addToCart('Rajut double zipper', 'Rp180.000', 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gIoSUNDX1BST0ZJTEUAAQEAAAIYYXBwbAQAAABtbnRyUkdCIFhZWiAH5gABAAEAAAAAAABhY3NwQVBQTAAAAABBUFBMAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLWFwcGwAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+--- line 1173 ---
+<a href="#" class="btn-wa" onclick="handlePesan('Rajut double zipper', 'Rp180.000')">💬 Pesan</a>
+--- line 1184 ---
+<a href="#" class="btn-order" onclick="addToCart('Rajut double zipper', 'Rp200.000', 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gIoSUNDX1BST0ZJTEUAAQEAAAIYYXBwbAQAAABtbnRyUkdCIFhZWiAH5gABAAEAAAAAAABhY3NwQVBQTAAAAABBUFBMAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLWFwcGwAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+--- line 1185 ---
+<a href="#" class="btn-wa" onclick="handlePesan('Rajut double zipper', 'Rp200.000')">💬 Pesan</a>
+--- line 1196 ---
+<a href="#" class="btn-order" onclick="addToCart('Atasan blouse', 'Rp120.000', 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAQFBQkGCQkJCQkKCAkICgsLCgoLCwwKCwoLCgwMDAwNDQwMDAwMDw4PDAwNDw8PDw0OERERDhEQEBETERMREQ0BBAQECAYIBwgIBwgGCAYICAgHBwgICQcHBwcHCQoJCAgICAkKCQgIBggICQkJCgoJCQoICQgKCgoKC
+--- line 1197 ---
+<a href="#" class="btn-wa" onclick="handlePesan('Atasan blouse', 'Rp120.000')">💬 Pesan</a>
+--- line 1208 ---
+<a href="#" class="btn-order" onclick="addToCart('Tunik pink kombinasi motif kotak biru', 'Rp120.000', 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAQFBQkGCQkJCQkKCAkICgsLCgoLCwwKCwoLCgwMDAwNDQwMDAwMDw4PDAwNDw8PDw0OERERDhEQEBETERMREQ0BBAQECAYIBwgIBwgGCAYICAgHBwgICQcHBwcHCQoJCAgICAkKCQgIB
+--- line 1209 ---
+<a href="#" class="btn-wa" onclick="handlePesan('Tunik pink kombinasi motif kotak biru', 'Rp120.000')">💬 Pesan</a>
+--- line 1220 ---
+<a href="#" class="btn-order" onclick="addToCart('Inner mix renda', 'Rp180.000', 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gIoSUNDX1BST0ZJTEUAAQEAAAIYYXBwbAQAAABtbnRyUkdCIFhZWiAH5gABAAEAAAAAAABhY3NwQVBQTAAAAABBUFBMAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLWFwcGwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+--- line 1221 ---
+<a href="#" class="btn-wa" onclick="handlePesan('Inner mix renda', 'Rp180.000')">💬 Pesan</a>
+--- line 1232 ---
+<a href="#" class="btn-order" onclick="addToCart('Inner mix renda', 'Rp180.000', 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gIoSUNDX1BST0ZJTEUAAQEAAAIYYXBwbAQAAABtbnRyUkdCIFhZWiAH5gABAAEAAAAAAABhY3NwQVBQTAAAAABBUFBMAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLWFwcGwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+--- line 1233 ---
+<a href="#" class="btn-wa" onclick="handlePesan('Inner mix renda', 'Rp180.000')">💬 Pesan</a>
+--- line 1311 ---
+<div class="testi-stars">★★★★★</div>
+--- line 1325 ---
+<div class="testi-stars">★★★★★</div>
+--- line 1340 ---
+<div class="testi-stars">★★★★★</div>
+--- line 1343 ---
+Cocok buat kondangan atau acara formal. Adminnya ramah banget ❤️
+--- line 1359 ---
+<span class="shopee-icon">🛒</span>
+--- line 1363 ---
+🛍️ Kunjungi Shopee
+--- line 1373 ---
+<div class="contact-icon">📍</div>
+--- line 1380 ---
+📍 Lihat Lokasi di Google Maps
+--- line 1389 ---
+<h3>🛒 Keranjang Belanja</h3>
+--- line 1390 ---
+<button class="cart-close" onclick="closeCart()">✕</button>
+--- line 1394 ---
+<span class="empty-icon">🛍️</span>
+--- line 1404 ---
+<button class="btn-checkout" id="checkoutBtn" onclick="checkout()" disabled>💬 Pesan via WhatsApp</button>
+--- line 1414 ---
+<a href="https://instagram.com/arnihfernanda" title="Instagram" target="_blank">📸 Instagram</a>
+--- line 1415 ---
+<a href="https://tiktok.com/@halloarnih" title="TikTok" target="_blank">🎵 TikTok</a>
+--- line 1416 ---
+<a href="https://wa.me/6289634830012" title="WhatsApp" target="_blank">💬 WhatsApp</a>
+--- line 1417 ---
+<a href="https://shopee.co.id/arniholshop" title="Shopee" target="_blank">🛒 Shopee</a>
+--- line 1423 ---
+<button id="backBtn" class="back-btn" onclick="scrollToTop()" aria-label="Kembali ke atas">⬆</button>
+--- line 1458 ---
+alert('Terima kasih sudah tertarik! 🎉\n\nKamu bisa langsung order lewat WhatsApp kami di nomor 089634830012, DM Instagram @arnihfernanda, atau TikTok @halloarnih.');
+--- line 1476 ---
+showToast('✅ ' + nama + ' ditambahkan ke keranjang');
+--- line 1517 ---
+<button class="cart-item-remove" onclick="removeFromCart('${item.nama}')">✕</button>
+--- line 1553 ---
+showToast('✅ Pesanan dikirim ke WhatsApp!');

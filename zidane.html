@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZydnZ Store - Top Up Game Termurah</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg-primary:#0a0a1a;--bg-secondary:#12122a;--bg-card:#1a1a3e;--accent:#ff3366;--accent2:#6c63ff;--accent3:#00d4ff;--text-primary:#fff;--text-secondary:#b0b0d0;--gold:#ffd700;--success:#00e676}
+body{font-family:Poppins,sans-serif;background:var(--bg-primary);color:var(--text-primary);overflow-x:hidden}
+#particles-js{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg-primary)}::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:4px}
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(10,10,26,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(108,99,255,0.2);transition:all .3s}
+.navbar.scrolled{box-shadow:0 5px 30px rgba(108,99,255,0.15)}
+.nav-container{max-width:1400px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-icon{width:45px;height:45px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;font-family:Orbitron,sans-serif;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 20px rgba(255,51,102,0.3)}50%{box-shadow:0 0 40px rgba(255,51,102,0.6)}}
+.logo-text{font-family:Orbitron,sans-serif;font-weight:700;font-size:22px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-text span{font-weight:400;font-size:14px;display:block;-webkit-text-fill-color:var(--text-secondary);color:var(--text-secondary);background:none}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:14px;font-weight:500;transition:all .3s;position:relative;padding:5px 0}
+.nav-links a::after{content:"";position:absolute;bottom:-2px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.nav-links a:hover{color:var(--text-primary)}.nav-links a:hover::after{width:100%}
+.cart-btn{position:relative;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;padding:10px 20px;border-radius:25px;cursor:pointer;font-size:16px;transition:all .3s;display:flex;align-items:center;gap:8px}
+.cart-btn:hover{transform:scale(1.05);box-shadow:0 5px 25px rgba(255,51,102,0.4)}
+.cart-count{position:absolute;top:-8px;right:-8px;background:var(--gold);color:#000;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:100px 20px 60px;max-width:1400px;margin:0 auto}
+.hero-content{flex:1}
+.hero-badge{display:inline-block;background:rgba(108,99,255,0.2);border:1px solid var(--accent2);padding:8px 20px;border-radius:25px;font-size:13px;color:var(--accent3);margin-bottom:20px;font-weight:500}
+.hero h1" data-reveal="fade{font-family:Orbitron,sans-serif;font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.1;margin-bottom:20px}
+.hero h1 .gradient-text{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:18px;color:var(--text-secondary);max-width:600px;margin-bottom:30px;line-height:1.8}
+.hero-buttons{display:flex;gap:15px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:16px 35px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:50px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .3s;font-family:Poppins,sans-serif}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(255,51,102,0.4)}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:16px 35px;background:transparent;color:var(--text-primary);border:2px solid var(--accent2);border-radius:50px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .3s;font-family:Poppins,sans-serif}
+.btn-secondary:hover{background:rgba(108,99,255,0.1);transform:translateY(-3px);box-shadow:0 10px 40px rgba(108,99,255,0.2)}
+.hero-stats{display:flex;gap:40px;margin-top:50px}
+.stat-item h3{font-family:Orbitron,sans-serif;font-size:32px;color:var(--accent3)}
+.stat-item p{font-size:13px;color:var(--text-secondary);margin:0}
+.hero-visual{flex:1;display:flex;justify-content:center;align-items:center}
+.hero-visual-inner{width:400px;height:400px;position:relative}
+.floating-icons{position:relative;width:100%;height:100%;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(2deg)}}
+.floating-icons .game-icon{position:absolute;width:70px;height:70px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;animation:floatIcon 4s ease-in-out infinite;box-shadow:0 10px 40px rgba(0,0,0,0.3)}
+.floating-icons .game-icon:nth-child(1){top:0;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#FFD700,#FFA500);color:#000;animation-delay:0s}
+.floating-icons .game-icon:nth-child(2){top:25%;right:0;background:linear-gradient(135deg,#FF3366,#FF0066);color:#fff;animation-delay:.5s;animation-name:floatIcon2}
+.floating-icons .game-icon:nth-child(3){bottom:25%;left:0;background:linear-gradient(135deg,#6C63FF,#00D4FF);color:#fff;animation-delay:1s;animation-name:floatIcon3}
+.floating-icons .game-icon:nth-child(4){bottom:0;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#00E676,#00BCD4);color:#fff;animation-delay:1.5s;animation-name:floatIcon4}
+@keyframes floatIcon{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-15px)}}
+@keyframes floatIcon2{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px) rotate(5deg)}}
+@keyframes floatIcon3{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px) rotate(-5deg)}}
+@keyframes floatIcon4{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+.section{position:relative;z-index:1;padding:80px 20px;max-width:1400px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:50px}
+.section-header h2{font-family:Orbitron,sans-serif;font-size:clamp(28px,4vw,42px);margin-bottom:15px}
+.section-header h2 .highlight{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-header p{color:var(--text-secondary);font-size:16px}
+.games-filter{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:40px}
+.filter-btn{padding:10px 24px;border:1px solid rgba(108,99,255,0.3);background:transparent;color:var(--text-secondary);border-radius:25px;cursor:pointer;font-size:13px;font-weight:500;transition:all .3s;font-family:Poppins,sans-serif;display:flex;align-items:center;gap:8px}
+.filter-btn:hover{border-color:var(--accent2);color:var(--text-primary);background:rgba(108,99,255,0.1)}
+.filter-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.filter-btn .game-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:25px}
+.product-card{background:var(--bg-card);border:1px solid rgba(108,99,255,0.1);border-radius:20px;padding:25px;transition:all .4s;position:relative;overflow:hidden}
+.product-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));transform:translateX(-100%);transition:transform .6s}
+.product-card:hover::before{transform:translateX(100%)}
+.product-card:hover{transform:translateY(-8px);border-color:var(--accent2);box-shadow:0 20px 60px rgba(108,99,255,0.15)}
+.product-game-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(108,99,255,0.15);padding:5px 12px;border-radius:12px;font-size:11px;font-weight:600;color:var(--accent3);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.product-icon{width:60px;height:60px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:15px}
+.product-card h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.product-card p{color:var(--text-secondary);font-size:13px;margin-bottom:15px;line-height:1.6}
+.product-price{font-family:Orbitron,sans-serif;font-size:24px;font-weight:700;color:var(--gold);margin-bottom:15px}
+.product-price span{font-size:14px;color:var(--text-secondary);font-family:Poppins,sans-serif;font-weight:400}
+.add-to-cart{width:100%;padding:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:12px;cursor:pointer;font-size:14px;font-weight:600;transition:all .3s;font-family:Poppins,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+.add-to-cart:hover{transform:scale(1.02);box-shadow:0 5px 25px rgba(255,51,102,0.3)}
+.add-to-cart:disabled{opacity:.5;cursor:not-allowed}
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);z-index:2000;justify-content:center;align-items:center}
+.modal-overlay.active{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.modal{background:var(--bg-secondary);border-radius:24px;width:90%;max-width:600px;max-height:85vh;overflow-y:auto;padding:35px;border:1px solid rgba(108,99,255,0.2);animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;padding-bottom:15px;border-bottom:1px solid rgba(108,99,255,0.1)}
+.modal-header h2{font-family:Orbitron,sans-serif;font-size:22px;display:flex;align-items:center;gap:10px}
+.modal-close{background:none;border:none;color:var(--text-secondary);font-size:24px;cursor:pointer;transition:all .3s}
+.modal-close:hover{color:var(--accent);transform:rotate(90deg)}
+.cart-item{display:flex;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid rgba(108,99,255,0.05)}
+.cart-item-img{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-info h4{font-size:15px;margin-bottom:3px}
+.cart-item-info p{font-size:12px;color:var(--text-secondary)}
+.cart-item-price{font-family:Orbitron,sans-serif;font-weight:700;color:var(--gold);font-size:16px}
+.cart-item-remove{background:none;border:none;color:var(--accent);cursor:pointer;font-size:18px;transition:all .3s;padding:5px}
+.cart-item-remove:hover{color:red;transform:scale(1.2)}
+.cart-empty{text-align:center;padding:40px 20px;color:var(--text-secondary)}
+.cart-empty i{font-size:50px;margin-bottom:15px;opacity:.5}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding:20px 0;margin-top:15px;border-top:2px solid rgba(108,99,255,0.2);font-size:18px}
+.cart-total .total-price{font-family:Orbitron,sans-serif;font-weight:700;color:var(--gold);font-size:24px}
+.checkout-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--gold),#FFA500);color:#000;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;font-family:Poppins,sans-serif}
+.checkout-btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(255,215,0,0.3)}
+.checkout-form{display:none;margin-top:15px}
+.checkout-form.active{display:block;animation:fadeIn .3s ease}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text-secondary)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 15px;background:var(--bg-card);border:1px solid rgba(108,99,255,0.2);border-radius:10px;color:var(--text-primary);font-size:14px;font-family:Poppins,sans-serif;transition:all .3s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent2);outline:none;box-shadow:0 0 20px rgba(108,99,255,0.15)}
+.payment-methods{display:flex;gap:10px;flex-wrap:wrap}
+.payment-method{flex:1;min-width:80px;padding:12px;background:var(--bg-card);border:1px solid rgba(108,99,255,0.2);border-radius:10px;text-align:center;cursor:pointer;transition:all .3s;font-size:12px}
+.payment-method:hover{border-color:var(--accent2)}
+.payment-method.selected{border-color:var(--accent);background:rgba(255,51,102,0.1)}
+.payment-method i{display:block;font-size:24px;margin-bottom:5px}
+.submit-order{width:100%;padding:16px;background:linear-gradient(135deg,var(--success),#00BCD4);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;font-family:Poppins,sans-serif;margin-top:10px}
+.submit-order:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,230,118,0.3)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.feature-card{background:var(--bg-card);border:1px solid rgba(108,99,255,0.1);border-radius:20px;padding:35px 25px;text-align:center;transition:all .4s}
+.feature-card:hover{transform:translateY(-5px);border-color:var(--accent2);box-shadow:0 15px 50px rgba(108,99,255,0.1)}
+.feature-icon{width:70px;height:70px;border-radius:18px;background:linear-gradient(135deg,rgba(108,99,255,0.2),rgba(255,51,102,0.2));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px;color:var(--accent3)}
+.feature-card h3{font-size:18px;margin-bottom:10px}
+.feature-card p{color:var(--text-secondary);font-size:14px;line-height:1.7}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px}
+.testimonial-card{background:var(--bg-card);border:1px solid rgba(108,99,255,0.1);border-radius:20px;padding:30px;transition:all .4s}
+.testimonial-card:hover{transform:translateY(-5px);border-color:var(--accent2)}
+.testimonial-stars{color:var(--gold);margin-bottom:15px}
+.testimonial-card p{color:var(--text-secondary);font-size:14px;line-height:1.8;margin-bottom:15px}
+.testimonial-user{display:flex;align-items:center;gap:12px}
+.testimonial-avatar{width:45px;height:45px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.testimonial-user h4{font-size:14px}
+.testimonial-user span{font-size:12px;color:var(--text-secondary)}
+.footer{position:relative;z-index:1;background:var(--bg-secondary);border-top:1px solid rgba(108,99,255,0.1);padding:60px 20px 30px}
+.footer-content{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:40px}
+.footer-col h3{font-family:Orbitron,sans-serif;font-size:18px;margin-bottom:20px;color:var(--accent3)}
+.footer-col p,.footer-col ul li a{color:var(--text-secondary);font-size:14px;line-height:1.8;text-decoration:none;transition:all .3s}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a:hover{color:var(--accent3);padding-left:5px}
+.social-links{display:flex;gap:12px;margin-top:15px}
+.social-links a{width:40px;height:40px;border-radius:10px;background:var(--bg-card);display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:18px;transition:all .3s;text-decoration:none}
+.social-links a:hover{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;transform:translateY(-3px)}
+.footer-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(108,99,255,0.1);color:var(--text-secondary);font-size:13px}
+.toast-container{position:fixed;bottom:20px;right:20px;z-index:3000;display:flex;flex-direction:column;gap:10px}
+.toast{padding:15px 20px;border-radius:12px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px;animation:slideIn .3s ease,fadeOut .3s ease 3s forwards;min-width:250px}
+.toast.success{background:linear-gradient(135deg,#00E676,#00BCD4);color:#000}
+.toast.error{background:linear-gradient(135deg,#FF3366,#F00);color:#fff}
+.toast.info{background:linear-gradient(135deg,var(--accent2),var(--accent3));color:#fff}
+@keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0;transform:translateX(120%)}}
+.admin-toggle{position:fixed;bottom:20px;left:20px;z-index:1500;width:50px;height:50px;border-radius:50%;background:var(--bg-card);border:2px solid var(--accent2);color:var(--accent3);font-size:20px;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;opacity:.5}
+.admin-toggle:hover{opacity:1;background:var(--accent2);color:#fff;transform:scale(1.1)}
+.admin-panel{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2500;background:var(--bg-secondary);border:2px solid var(--accent2);border-radius:20px;padding:30px;width:90%;max-width:800px;max-height:80vh;overflow-y:auto}
+.admin-panel.active{display:block;animation:fadeIn .3s ease}
+.admin-panel h2{font-family:Orbitron,sans-serif;margin-bottom:20px;color:var(--accent3)}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-bottom:25px}
+.admin-stat-card{background:var(--bg-card);padding:20px;border-radius:12px;text-align:center}
+.admin-stat-card h3{font-size:28px;color:var(--gold);font-family:Orbitron,sans-serif}
+.admin-stat-card p{font-size:12px;color:var(--text-secondary)}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{text-align:left;padding:12px;font-size:12px;text-transform:uppercase;color:var(--text-secondary);border-bottom:1px solid rgba(108,99,255,0.2)}
+.admin-table td{padding:12px;font-size:13px;border-bottom:1px solid rgba(108,99,255,0.05)}
+.admin-table .status{padding:4px 10px;border-radius:8px;font-size:11px;font-weight:600}
+.status.pending{background:rgba(255,215,0,0.2);color:var(--gold)}
+.status.completed{background:rgba(0,230,118,0.2);color:var(--success)}
+@media(max-width:968px){.hero{flex-direction:column;text-align:center;padding-top:100px}.hero-content{order:2}.hero-visual{order:1;margin-bottom:30px}.hero-visual-inner{width:250px;height:250px}.floating-icons .game-icon{width:50px;height:50px;font-size:20px}.hero-stats{justify-content:center}.hero-buttons{justify-content:center}.nav-links{display:none}.mobile-menu-btn{display:block!important;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}}
+.mobile-menu-btn{display:none}
+.nav-links.mobile-active{display:flex;flex-direction:column;position:absolute;top:70px;left:0;width:100%;background:rgba(10,10,26,0.98);backdrop-filter:blur(20px);padding:20px;border-bottom:1px solid rgba(108,99,255,0.2);gap:15px}
+.search-bar{max-width:500px;margin:0 auto 30px;position:relative}
+.search-bar input{width:100%;padding:14px 20px 14px 50px;background:var(--bg-card);border:1px solid rgba(108,99,255,0.2);border-radius:50px;color:var(--text-primary);font-size:14px;font-family:Poppins,sans-serif;transition:all .3s}
+.search-bar input:focus{border-color:var(--accent2);outline:none;box-shadow:0 0 30px rgba(108,99,255,0.1)}
+.search-bar i{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--text-secondary)}
+.order-success{display:none;text-align:center;padding:30px}
+.order-success.active{display:block;animation:fadeIn .5s ease}
+.order-success i{font-size:80px;color:var(--success);margin-bottom:20px}
+.order-success h2{font-family:Orbitron,sans-serif;margin-bottom:10px}
+.order-success p{color:var(--text-secondary);margin-bottom:5px}
+.order-success .order-id{font-family:Orbitron,sans-serif;color:var(--accent3);font-size:18px;margin:15px 0}
+
+.reveal{opacity:0;transform:translateY(60px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-80px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(80px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.85);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+</style>
+</head>
+<body>
+<div id="particles-js"></div>
+<nav class="navbar" id="navbar"><div class="nav-container"><a href="#" class="logo"><div class="logo-icon">Z</div><div class="logo-text">ZydnZ Store<span>Top Up Game Termurah</span></div></a><ul class="nav-links" id="navLinks"><li><a href="#home" onclick="closeMobileMenu()">Beranda</a></li><li><a href="#games" onclick="closeMobileMenu()">Games</a></li><li><a href="#features" onclick="closeMobileMenu()">Fitur</a></li><li><a href="#testimonials" onclick="closeMobileMenu()">Testimoni</a></li><li><button class="cart-btn" onclick="openCart()"><i class="fas fa-shopping-cart"></i>Keranjang<span class="cart-count" id="cartCount">0</span></button></li></ul><button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button></div></nav>
+<section class="hero" id="home"><div class="hero-content" data-reveal="left"><div class="hero-badge" data-reveal="fade"><i class="fas fa-bolt"></i> Top Up Instant &bull; 24/7</div><h1>Top Up Game<br><span class="gradient-text">Murah &amp; Cepat</span></h1><p data-reveal="fade">Platform top up game terpercaya dengan harga termurah dan proses instan. Layanan 24 jam untuk PUBG, Mobile Legends, Free Fire, Roblox, Valorant, Minecraft, AOV, Honor of Kings, dan Call of Duty Mobile.</p><div class="hero-buttons" data-reveal="fade"><a href="#games" class="btn-primary"><i class="fas fa-gamepad"></i> Lihat Games</a><a href="#features" class="btn-secondary"><i class="fas fa-info-circle"></i> Pelajari</a></div><div class="hero-stats" data-reveal="fade"><div class="stat-item"><h3>10K+</h3><p>Pelanggan Puas</p></div><div class="stat-item"><h3>9+</h3><p>Game Tersedia</p></div><div class="stat-item"><h3>5 Menit</h3><p>Proses Cepat</p></div></div></div><div class="hero-visual" data-reveal="right"><div class="hero-visual-inner"><div class="floating-icons"><div class="game-icon" style="background:linear-gradient(135deg,#FFD700,#FFA500);color:#000;">PUBG</div><div class="game-icon" style="background:linear-gradient(135deg,#FF3366,#FF0066);color:#fff;">ML</div><div class="game-icon" style="background:linear-gradient(135deg,#6C63FF,#00D4FF);color:#fff;">FF</div><div class="game-icon" style="background:linear-gradient(135deg,#00E676,#00BCD4);color:#fff;">RBX</div></div></div></div></section>
+<section class="section" id="games"><div class="section-header" data-reveal="fade"><h2>Pilih <span class="highlight">Game</span> Favoritmu</h2><p>Top up berbagai game populer dengan harga terbaik dan proses instan</p></div><div class="search-bar"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Cari game atau item..." oninput="filterProducts()"></div><div class="games-filter" id="gamesFilter"></div><div class="products-grid" id="productsGrid"></div></section>
+<section class="section" id="features"><div class="section-header" data-reveal="fade"><h2>Kenapa Pilih <span class="highlight">ZydnZ Store</span>?</h2><p>Kami memberikan pelayanan terbaik untuk pengalaman top up kamu</p></div><div class="features-grid"><div class="feature-card" data-reveal="fade"><div class="feature-icon"><i class="fas fa-bolt"></i></div><h3>Proses Instan</h3><p>Top up langsung masuk ke akun game kamu dalam hitungan menit setelah pembayaran berhasil</p></div><div class="feature-card" data-reveal="fade"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h3>100% Aman</h3><p>Transaksi aman terenkripsi dan privasi data kamu selalu terjaga dengan sistem keamanan terbaik</p></div><div class="feature-card" data-reveal="fade"><div class="feature-icon"><i class="fas fa-wallet"></i></div><h3>Harga Termurah</h3><p>Dapatkan harga spesial dan promo setiap hari. Kami menjamin harga termurah dibanding toko lain</p></div><div class="feature-card" data-reveal="fade"><div class="feature-icon"><i class="fas fa-headset"></i></div><h3>Support 24/7</h3><p>Customer service kami siap membantu kamu kapan saja melalui WhatsApp dan Live Chat</p></div></div></section>
+<section class="section" id="testimonials"><div class="section-header" data-reveal="fade"><h2>Apa Kata <span class="highlight">Pelanggan</span>?</h2><p>Lebih dari 10.000 pelanggan telah menggunakan layanan kami</p></div><div class="testimonials-grid" id="testimonialsGrid"></div></section>
+<footer class="footer"><div class="footer-content"><div class="footer-col"><h3>ZydnZ Store</h3><p>Platform top up game terpercaya sejak 2024. Melayani lebih dari 9 game populer dengan harga termurah dan proses instan.</p><div class="social-links"><a href="#"><i class="fab fa-whatsapp"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-discord"></i></a><a href="#"><i class="fab fa-facebook"></i></a></div></div><div class="footer-col"><h3>Game</h3><ul><li><a href="#">PUBG Mobile</a></li><li><a href="#">Mobile Legends</a></li><li><a href="#">Free Fire</a></li><li><a href="#">Roblox</a></li><li><a href="#">Valorant</a></li><li><a href="#">Minecraft</a></li><li><a href="#">AOV</a></li><li><a href="#">Honor of Kings</a></li><li><a href="#">Call of Duty Mobile</a></li></ul></div><div class="footer-col"><h3>Bantuan</h3><ul><li><a href="#">Cara Order</a></li><li><a href="#">Metode Pembayaran</a></li><li><a href="#">Syarat &amp; Ketentuan</a></li><li><a href="#">Kebijakan Privasi</a></li><li><a href="#">FAQ</a></li><li><a href="#">Hubungi Kami</a></li></ul></div><div class="footer-col"><h3>Kontak</h3><ul><li><a href="#"><i class="fab fa-whatsapp"></i> 082185490989</a></li><li><a href="#"><i class="fas fa-envelope"></i> support@zydnzstore.com</a></li><li><a href="#"><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2024 ZydnZ Store. All rights reserved. Made with <i class="fas fa-heart" style="color:var(--accent);"></i> for gamers</p></div></footer>
+<div class="modal-overlay" id="cartModal"><div class="modal"><div class="modal-header"><h2><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h2><button class="modal-close" onclick="closeCart()">&times;</button></div><div id="cartItems"></div><div id="cartCheckout"></div></div></div>
+<div class="modal-overlay" id="adminOverlay" onclick="closeAdmin()"></div>
+<div class="admin-panel" id="adminPanel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;"><h2><i class="fas fa-shield-alt"></i> Admin Dashboard</h2><button class="modal-close" onclick="closeAdmin()">&times;</button></div><div class="admin-stats"><div class="admin-stat-card"><h3 id="adminTotalOrders">0</h3><p>Total Pesanan</p></div><div class="admin-stat-card"><h3 id="adminRevenue">Rp 0</h3><p>Pendapatan</p></div><div class="admin-stat-card"><h3 id="adminPending">0</h3><p>Pending</p></div><div class="admin-stat-card"><h3 id="adminCompleted">0</h3><p>Selesai</p></div></div><h3 style="margin-bottom:15px;font-size:14px;color:var(--text-secondary);">Daftar Pesanan</h3><div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Order ID</th><th>Pembeli</th><th>Item</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="adminOrdersBody"></tbody></table></div><div id="adminEmpty" style="text-align:center;padding:30px;color:var(--text-secondary);"><i class="fas fa-inbox" style="font-size:40px;margin-bottom:10px;display:block;opacity:0.5;"></i>Belum ada pesanan</div></div>
+<button class="admin-toggle" onclick="openAdmin()" title="Admin Panel"><i class="fas fa-shield-alt"></i></button>
+<div class="toast-container" id="toastContainer"></div>
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+const gamesData=[{id:'pubg',name:'PUBG Mobile',icon:'fa-crosshairs',color:'#FFD700',bg:'linear-gradient(135deg,#FFD700,#FFA500)',items:[{id:'pubg-1',name:'60 UC',price:15000,desc:'Unknown Cash untuk battle royale'},{id:'pubg-2',name:'300 UC',price:65000,desc:'Beli skin dan item keren'},{id:'pubg-3',name:'660 UC',price:130000,desc:'Paket hemat untuk top up besar'},{id:'pubg-4',name:'1800 UC',price:320000,desc:'Top up besar dengan bonus'},{id:'pubg-5',name:'Royal Pass',price:89000,desc:'Battle Pass season terbaru'},{id:'pubg-6',name:'Crate Coupon 10x',price:45000,desc:'Dapatkan skin eksklusif'}]},{id:'mlbb',name:'Mobile Legends',icon:'fa-skull',color:'#FF3366',bg:'linear-gradient(135deg,#FF3366,#FF0066)',items:[{id:'mlbb-1',name:'86 Diamonds',price:17000,desc:'Diamond untuk beli hero'},{id:'mlbb-2',name:'172 Diamonds',price:32000,desc:'Cocok untuk weekly pass'},{id:'mlbb-3',name:'344 Diamonds',price:60000,desc:'Dapatkan hero meta terbaru'},{id:'mlbb-4',name:'706 Diamonds',price:120000,desc:'Paket diamond terlaris'},{id:'mlbb-5',name:'Starlight Member',price:95000,desc:'Membership bulanan eksklusif'},{id:'mlbb-6',name:'Twilight Pass',price:150000,desc:'Battle pass premium'}]},{id:'freefire',name:'Free Fire',icon:'fa-fire',color:'#FF6B35',bg:'linear-gradient(135deg,#FF6B35,#FF4500)',items:[{id:'ff-1',name:'70 Diamonds',price:12000,desc:'Diamond untuk item FF'},{id:'ff-2',name:'140 Diamonds',price:22000,desc:'Top up diamond mingguan'},{id:'ff-3',name:'355 Diamonds',price:50000,desc:'Dapatkan senjata eksklusif'},{id:'ff-4',name:'720 Diamonds',price:95000,desc:'Paket diamond premium'},{id:'ff-5',name:'1450 Diamonds',price:180000,desc:'Top up besar untuk royale'},{id:'ff-6',name:'Elite Pass',price:75000,desc:'Battle pass season terbaru'}]},{id:'roblox',name:'Roblox',icon:'fa-cube',color:'#00D4FF',bg:'linear-gradient(135deg,#00D4FF,#0099CC)',items:[{id:'rbx-1',name:'400 Robux',price:55000,desc:'Robux untuk avatar items'},{id:'rbx-2',name:'800 Robux',price:105000,desc:'Beli game pass keren'},{id:'rbx-3',name:'1700 Robux',price:210000,desc:'Paket robux terlaris'},{id:'rbx-4',name:'4500 Robux',price:520000,desc:'Top up besar untuk builder'},{id:'rbx-5',name:'Premium 1 Bulan',price:75000,desc:'Roblox premium membership'}]},{id:'valorant',name:'Valorant',icon:'fa-crosshairs',color:'#FF4655',bg:'linear-gradient(135deg,#FF4655,#BD3944)',items:[{id:'val-1',name:'475 VP',price:55000,desc:'Valorant Points untuk skin'},{id:'val-2',name:'1000 VP',price:110000,desc:'Dapatkan skin phantom'},{id:'val-3',name:'2050 VP',price:215000,desc:'Paket VP untuk battle pass'},{id:'val-4',name:'3650 VP',price:370000,desc:'Top up untuk bundle skin'},{id:'val-5',name:'Battle Pass',price:150000,desc:'Akses semua reward season'}]},{id:'minecraft',name:'Minecraft',icon:'fa-cube',color:'#7CB342',bg:'linear-gradient(135deg,#7CB342,#4CAF50)',items:[{id:'mc-1',name:'Minecoins 320',price:45000,desc:'Beli item di marketplace'},{id:'mc-2',name:'Minecoins 860',price:110000,desc:'Dapatkan skin dan texture'},{id:'mc-3',name:'Minecoins 1720',price:210000,desc:'Paket untuk creator'},{id:'mc-4',name:'Realms 1 Bulan',price:85000,desc:'Server pribadi untuk 10 player'},{id:'mc-5',name:'Minecraft Java',price:350000,desc:'Game original Minecraft Java'}]},{id:'aov',name:'AOV',icon:'fa-dragon',color:'#9C27B0',bg:'linear-gradient(135deg,#9C27B0,#6A1B9A)',items:[{id:'aov-1',name:'60 Vouchers',price:14000,desc:'Voucher untuk beli hero'},{id:'aov-2',name:'300 Vouchers',price:62000,desc:'Top up voucher mingguan'},{id:'aov-3',name:'680 Vouchers',price:130000,desc:'Dapatkan skin limited'},{id:'aov-4',name:'1500 Vouchers',price:270000,desc:'Paket voucher premium'},{id:'aov-5',name:'Battle Pass',price:85000,desc:'Battle pass season terbaru'}]},{id:'honorofkings',name:'Honor of Kings',icon:'fa-crown',color:'#FFD700',bg:'linear-gradient(135deg,#FFD700,#FF8C00)',items:[{id:'hok-1',name:'60 Top-Up',price:15000,desc:'Top up kecil untuk trial'},{id:'hok-2',name:'300 Top-Up',price:65000,desc:'Beli hero favoritmu'},{id:'hok-3',name:'680 Top-Up',price:135000,desc:'Dapatkan skin epic'},{id:'hok-4',name:'1500 Top-Up',price:280000,desc:'Top up untuk skin legendary'},{id:'hok-5',name:'Battle Pass',price:90000,desc:'Season pass eksklusif'}]},{id:'codm',name:'Call of Duty Mobile',icon:'fa-bullseye',color:'#E53935',bg:'linear-gradient(135deg,#E53935,#B71C1C)',items:[{id:'cod-1',name:'80 CP',price:16000,desc:'COD Points untuk senjata'},{id:'cod-2',name:'420 CP',price:70000,desc:'Top up untuk battle pass'},{id:'cod-3',name:'880 CP',price:140000,desc:'Dapatkan lucky draw'},{id:'cod-4',name:'2400 CP',price:360000,desc:'Paket CP untuk event'},{id:'cod-5',name:'Battle Pass',price:95000,desc:'Akses battle pass season'}]}];
+const testimonials=[{name:'Ahmad Rizky',avatar:'AR',text:'Top up di ZydnZ Store cepet banget! Baru bayar 2 menit langsung masuk. Recommended banget buat yang butuh topup murah dan cepat.',rating:5,game:'Mobile Legends'},{name:'Siti Nurhaliza',avatar:'SN',text:'Harga termurah yang pernah saya temukan. Pelayanannya juga ramah, admin fast respon. Pasti balik lagi topup disini!',rating:5,game:'PUBG Mobile'},{name:'Budi Santoso',avatar:'BS',text:'Sudah 5 kali topup disini, tidak pernah ada masalah. Proses instan, customer service 24 jam. Mantap ZydnZ!',rating:5,game:'Free Fire'},{name:'Dian Permata',avatar:'DP',text:'Baru pertama kali coba dan langsung jatuh hati. Prosesnya gampang, pembayarannya lengkap. Top up Roblox langsung masuk!',rating:5,game:'Roblox'},{name:'Rudi Hermawan',avatar:'RH',text:'Pelayanan terbaik! Admin selalu membantu kalau ada kendala. Harga bersaing dengan kualitas juara. The best!',rating:5,game:'Valorant'},{name:'Mega Ayu',avatar:'MA',text:'Udah jadi langganan tetap disini. Top up Valorant dan Minecraft selalu puas. Gas terus ZydnZ Store!',rating:5,game:'Minecraft'}];
+let cart=JSON.parse(localStorage.getItem('zydnzCart'))||[];let orders=JSON.parse(localStorage.getItem('zydnzOrders'))||[];let currentFilter='all';let paymentMethod='';
+function init(){renderFilterButtons();renderProducts();renderTestimonials();updateCartCount();renderCartItems()}
+function renderFilterButtons(){const c=document.getElementById('gamesFilter');let h='<button class="filter-btn active" data-game="all" onclick="setFilter(\'all\',this)"><i class="fas fa-th"></i> Semua</button>';gamesData.forEach(g=>{h+='<button class="filter-btn" data-game="'+g.id+'" onclick="setFilter(\''+g.id+'\',this)"><span class="game-dot" style="background:'+g.color+'"></span> '+g.name+'</button>'});c.innerHTML=h}
+function setFilter(g,b){currentFilter=g;document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderProducts()}
+function renderProducts(){const g=document.getElementById('productsGrid');const s=document.getElementById('searchInput').value.toLowerCase();let h='';let f=currentFilter==='all'?gamesData:gamesData.filter(x=>x.id===currentFilter);f.forEach(game=>{const fi=game.items.filter(x=>x.name.toLowerCase().includes(s)||game.name.toLowerCase().includes(s));fi.forEach(item=>{const ic=cart.some(x=>x.id===item.id);h+='<div class="product-card" data-reveal="fade"><div class="product-game-badge"><i class="fas '+game.icon+'"></i> '+game.name+'</div><div class="product-icon" style="background:'+game.bg+'"><i class="fas '+game.icon+'" style="color:#fff;"></i></div><h3>'+item.name+'</h3><p>'+item.desc+'</p><div class="product-price">Rp '+formatPrice(item.price)+' <span>/item</span></div><button class="add-to-cart" onclick="addToCart(\''+item.id+'\',\''+game.id+'\')" '+(ic?'disabled':'')+'><i class="fas fa-'+(ic?'check':'cart-plus')+'"></i> '+(ic?'Ada di Keranjang':'Tambah ke Keranjang')+'</button></div>'})});if(h==='')h='<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-secondary);"><i class="fas fa-search" style="font-size:50px;margin-bottom:15px;opacity:0.5;"></i><h3 style="margin-bottom:10px;color:var(--text-primary);">Item tidak ditemukan</h3><p>Coba dengan kata kunci lain atau pilih game yang berbeda</p></div>';g.innerHTML=h}
+function filterProducts(){renderProducts()}
+function addToCart(i,g){const game=gamesData.find(x=>x.id===g);const item=game.items.find(x=>x.id===i);if(cart.some(x=>x.id===i)){showToast('Item sudah ada di keranjang','info');return}cart.push({...item,gameId:g,gameName:game.name,gameIcon:game.icon,gameColor:game.color});localStorage.setItem('zydnzCart',JSON.stringify(cart));updateCartCount();renderProducts();renderCartItems();showToast(item.name+' ditambahkan ke keranjang!','success')}
+function removeFromCart(i){cart=cart.filter(x=>x.id!==i);localStorage.setItem('zydnzCart',JSON.stringify(cart));updateCartCount();renderProducts();renderCartItems();showToast('Item dihapus dari keranjang','info')}
+function updateCartCount(){document.getElementById('cartCount').textContent=cart.length}
+function getCartTotal(){return cart.reduce((s,i)=>s+i.price,0)}
+function renderCartItems(){const c=document.getElementById('cartItems');const cd=document.getElementById('cartCheckout');if(cart.length===0){c.innerHTML='<div class="cart-empty"><i class="fas fa-shopping-cart"></i><h3 style="margin-bottom:8px;">Keranjang Kosong</h3><p>Tambahkan item game favoritmu terlebih dahulu</p></div>';cd.innerHTML='';return}let h='';cart.forEach(item=>{const g=gamesData.find(x=>x.id===item.gameId);h+='<div class="cart-item"><div class="cart-item-img" style="background:'+(g?g.bg:'#6C63FF')+'"><i class="fas '+item.gameIcon+'" style="color:#fff;"></i></div><div class="cart-item-info"><h4>'+item.name+'</h4><p>'+item.gameName+'</p></div><div class="cart-item-price">Rp '+formatPrice(item.price)+'</div><button class="cart-item-remove" onclick="removeFromCart(\''+item.id+'\')"><i class="fas fa-times"></i></button></div>'});h+='<div class="cart-total"><span>Total</span><span class="total-price">Rp '+formatPrice(getCartTotal())+'</span></div><button class="checkout-btn" onclick="showCheckoutForm()"><i class="fas fa-credit-card"></i> Lanjut ke Pembayaran</button>';c.innerHTML=h;cd.innerHTML=''}
+function showCheckoutForm(){const cd=document.getElementById('cartCheckout');cd.innerHTML='<div class="checkout-form active"><h3 style="margin-bottom:15px;font-size:16px;color:var(--accent3);"><i class="fas fa-info-circle"></i> Detail Pembeli</h3><div class="form-group"><label>Nama Lengkap</label><input type="text" id="buyerName" placeholder="Masukkan nama lengkap" required></div><div class="form-group"><label>Nomor WhatsApp</label><input type="tel" id="buyerPhone" placeholder="08xxxxxxxxxx" required></div><div class="form-group"><label>Email</label><input type="email" id="buyerEmail" placeholder="contoh@email.com"></div><div class="form-group"><label>ID Game / Username</label><input type="text" id="gameId" placeholder="Masukkan ID atau username game" required></div><div class="form-group"><label>Server (jika ada)</label><input type="text" id="gameServer" placeholder="Contoh: 2020 / Asia"></div><div class="form-group"><label>Metode Pembayaran</label><div class="payment-methods"><div class="payment-method" data-method="gopay" onclick="selectPayment(this)"><i class="fas fa-wallet"></i>GoPay</div><div class="payment-method" data-method="dana" onclick="selectPayment(this)"><i class="fas fa-mobile-alt"></i>DANA</div><div class="payment-method" data-method="ovo" onclick="selectPayment(this)"><i class="fas fa-mobile-alt"></i>OVO</div><div class="payment-method" data-method="bank" onclick="selectPayment(this)"><i class="fas fa-university"></i>Transfer Bank</div></div></div><div class="form-group"><label>Catatan (opsional)</label><textarea id="buyerNote" rows="2" placeholder="Catatan untuk pesanan"></textarea></div><button class="submit-order" onclick="submitOrder()"><i class="fas fa-check-circle"></i> Pesan Sekarang</button><button class="checkout-btn" style="margin-top:10px;background:var(--bg-card);color:var(--text-primary);" onclick="cancelCheckout()"><i class="fas fa-arrow-left"></i> Kembali</button></div>';cd.scrollIntoView({behavior:'smooth'})}
+function cancelCheckout(){document.getElementById('cartCheckout').innerHTML=''}
+function selectPayment(el){document.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('selected'));el.classList.add('selected');paymentMethod=el.dataset.method}
+function submitOrder(){const name=document.getElementById('buyerName').value.trim();const phone=document.getElementById('buyerPhone').value.trim();const gameIdVal=document.getElementById('gameId').value.trim();if(!name){showToast('Nama lengkap harus diisi','error');return}if(!phone){showToast('Nomor WhatsApp harus diisi','error');return}if(!gameIdVal){showToast('ID Game harus diisi','error');return}if(!paymentMethod){showToast('Pilih metode pembayaran','error');return}const order={id:'ZYD-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).substr(2,4).toUpperCase(),name,phone,email:document.getElementById('buyerEmail').value.trim(),gameId:gameIdVal,server:document.getElementById('gameServer').value.trim(),payment:paymentMethod,note:document.getElementById('buyerNote').value.trim(),items:[...cart],total:getCartTotal(),status:'pending',date:new Date().toISOString()};orders.push(order);localStorage.setItem('zydnzOrders',JSON.stringify(orders));cart=[];localStorage.setItem('zydnzCart',JSON.stringify(cart));updateCartCount();renderProducts();document.getElementById('cartItems').innerHTML='';const cd=document.getElementById('cartCheckout');cd.innerHTML='<div class="order-success active"><i class="fas fa-check-circle"></i><h2>Pesanan Berhasil!</h2><p>Terima kasih '+name+', pesanan kamu sudah kami terima.</p><div class="order-id">'+order.id+'</div><p style="margin-top:10px;">Kami akan memproses pesanan kamu segera.</p><p style="font-size:13px;color:var(--text-secondary);">Simpan ID pesanan untuk tracking</p><button class="checkout-btn" style="margin-top:20px;background:var(--accent2);color:#fff;" onclick="closeCart()"><i class="fas fa-check"></i> Selesai</button></div>';paymentMethod='';document.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('selected'));showToast('Pesanan berhasil! ID: '+order.id,'success')}
+function openCart(){document.getElementById('cartModal').classList.add('active');renderCartItems()}
+function closeCart(){document.getElementById('cartModal').classList.remove('active');document.getElementById('cartCheckout').innerHTML='';paymentMethod=''}
+document.getElementById('cartModal').addEventListener('click',function(e){if(e.target===this)closeCart()});
+function openAdmin(){document.getElementById('adminPanel').classList.add('active');document.getElementById('adminOverlay').classList.add('active');renderAdmin()}
+function closeAdmin(){document.getElementById('adminPanel').classList.remove('active');document.getElementById('adminOverlay').classList.remove('active')}
+function renderAdmin(){const t=orders.length;const r=orders.reduce((s,o)=>s+o.total,0);const p=orders.filter(o=>o.status==='pending').length;const co=orders.filter(o=>o.status==='completed').length;document.getElementById('adminTotalOrders').textContent=t;document.getElementById('adminRevenue').textContent='Rp '+formatPrice(r);document.getElementById('adminPending').textContent=p;document.getElementById('adminCompleted').textContent=co;const tb=document.getElementById('adminOrdersBody');const em=document.getElementById('adminEmpty');if(orders.length===0){tb.innerHTML='';em.style.display='block';return}em.style.display='none';let h='';[...orders].reverse().forEach(o=>{h+='<tr><td style="font-family:Orbitron,sans-serif;font-size:11px;">'+o.id+'</td><td><strong>'+o.name+'</strong><br><span style="font-size:11px;color:var(--text-secondary);">'+o.phone+'</span></td><td>'+o.items.map(i=>i.name).join(', ')+'<span style="display:block;font-size:11px;color:var(--text-secondary);">Game: '+o.items.map(i=>i.gameName).join(', ')+'</span></td><td style="color:var(--gold);font-weight:600;">Rp '+formatPrice(o.total)+'</td><td><span class="status '+o.status+'">'+(o.status==='pending'?'Pending':'Selesai')+'</span></td><td><button onclick="completeOrder(\''+o.id+'\')" style="padding:6px 12px;background:var(--success);color:#000;border:none;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;">'+(o.status==='pending'?'Selesai':'✓')+'</button> <button onclick="deleteOrder(\''+o.id+'\')" style="padding:6px 12px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;margin-left:5px;"><i class="fas fa-trash"></i></button></td></tr>'});tb.innerHTML=h}
+function completeOrder(id){const o=orders.find(x=>x.id===id);if(o){o.status=o.status==='pending'?'completed':'pending';localStorage.setItem('zydnzOrders',JSON.stringify(orders));renderAdmin();showToast('Pesanan '+id+' diperbarui','success')}}
+function deleteOrder(id){if(confirm('Hapus pesanan '+id+'?')){orders=orders.filter(o=>o.id!==id);localStorage.setItem('zydnzOrders',JSON.stringify(orders));renderAdmin();showToast('Pesanan dihapus','info')}}
+function renderTestimonials(){const g=document.getElementById('testimonialsGrid');let h='';testimonials.forEach(t=>{let s='';for(let i=0;i<t.rating;i++)s+='<i class="fas fa-star"></i>';h+='<div class="testimonial-card" data-reveal="fade"><div class="testimonial-stars">'+s+'</div><p>"'+t.text+'"</p><div class="testimonial-user"><div class="testimonial-avatar">'+t.avatar+'</div><div><h4>'+t.name+'</h4><span>Player '+t.game+'</span></div></div></div>'});g.innerHTML=h}
+function showToast(msg,type){const c=document.getElementById('toastContainer');const t=document.createElement('div');t.className='toast '+type;const icon=type==='success'?'check-circle':type==='error'?'exclamation-circle':'info-circle';t.innerHTML='<i class="fas fa-'+icon+'"></i> '+msg;c.appendChild(t);setTimeout(()=>{if(t.parentNode)t.remove()},3500)}
+function formatPrice(p){return p.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function closeMobileMenu(){document.getElementById('navLinks').classList.remove('mobile-active')}
+function toggleMobileMenu(){document.getElementById('navLinks').classList.toggle('mobile-active')}
+particlesJS('particles-js',{particles:{number:{value:80,density:{enable:true,value_area:800}},color:{value:['#6c63ff','#ff3366','#00d4ff','#ffd700']},shape:{type:'circle'},opacity:{value:0.3,random:true},size:{value:3,random:true},line_linked:{enable:true,distance:150,color:'#6c63ff',opacity:0.1,width:1},move:{enable:true,speed:2,direction:'none',random:true,straight:false,out_mode:'out'}},interactivity:{detect_on:'canvas',events:{onhover:{enable:true,mode:'repulse'},onclick:{enable:true,mode:'push'}}},retina_detect:true});
+window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');if(window.scrollY>50)n.classList.add('scrolled');else n.classList.remove('scrolled')});
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape'){closeCart();closeAdmin()}});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+document.addEventListener('DOMContentLoaded',init);
+
+// Scroll Reveal Animations
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const delay = el.dataset.revealDelay || 0;
+      setTimeout(() => el.classList.add('visible'), delay * 100);
+      revealObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+function initReveal() {
+  document.querySelectorAll('[data-reveal]').forEach(el => {
+    const type = el.dataset.reveal;
+    if (type === 'left') el.classList.add('reveal-left');
+    else if (type === 'right') el.classList.add('reveal-right');
+    else if (type === 'scale') el.classList.add('reveal-scale');
+    else el.classList.add('reveal');
+    revealObserver.observe(el);
+  });
+}
+
+// Add data-reveal to product cards and testimonial cards created by JS
+const origRenderProducts = renderProducts;
+renderProducts = function() {
+  origRenderProducts();
+  // Observe new cards
+  document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+};
+
+const origRenderTestimonials = renderTestimonials;
+renderTestimonials = function() {
+  origRenderTestimonials();
+  // Add reveal to test cards
+  document.querySelectorAll('#testimonialsGrid .testimonial-card').forEach((el, i) => {
+    el.dataset.reveal = 'fade';
+    if (i > 0) el.dataset.revealDelay = i;
+    el.classList.add('reveal');
+    revealObserver.observe(el);
+  });
+};
+
+const origRenderCartItems = renderCartItems;
+renderCartItems = function() {
+  origRenderCartItems();
+  // Add reveal to cart items
+  document.querySelectorAll('.cart-item').forEach((el, i) => {
+    el.dataset.reveal = 'fade';
+    el.dataset.revealDelay = i;
+    el.classList.add('reveal');
+    revealObserver.observe(el);
+  });
+};
+
+// Override init to add reveal init
+const origInit = init;
+init = function() {
+  origInit();
+  initReveal();
+};
+
+// Also observe dynamically added elements
+const mutationObserver = new MutationObserver(() => {
+  document.querySelectorAll('[data-reveal]:not(.reveal):not(.reveal-left):not(.reveal-right):not(.reveal-scale)').forEach(el => {
+    const type = el.dataset.reveal;
+    if (type === 'left') el.classList.add('reveal-left');
+    else if (type === 'right') el.classList.add('reveal-right');
+    else if (type === 'scale') el.classList.add('reveal-scale');
+    else el.classList.add('reveal');
+    revealObserver.observe(el);
+  });
+});
+mutationObserver.observe(document.body, { childList: true, subtree: true });
+</script>
+</body>
+</html>

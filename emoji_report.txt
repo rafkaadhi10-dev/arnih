@@ -1,0 +1,15 @@
+'🛍️' -> <i class="fa-solid fa-bag-shopping"></i>... x3
+'❤️' -> <i class="fa-solid fa-heart"></i>... x1
+'🛒' -> <i class="fa-solid fa-cart-shopping"></i>... x12
+'💬' -> <i class="fa-solid fa-comment-dots"></i>... x10
+'📍' -> <i class="fa-solid fa-location-dot"></i>... x2
+'✕' -> <i class="fa-solid fa-xmark"></i>... x2
+'✅' -> <i class="fa-solid fa-circle-check"></i>... x2
+'✦' -> <i class="fa-solid fa-sparkles"></i>... x1
+'👀' -> <i class="fa-solid fa-eye"></i>... x1
+'✨' -> <i class="fa-solid fa-sparkles"></i>... x1
+'📸' -> <i class="fa-solid fa-camera"></i>... x1
+'🎵' -> <i class="fa-solid fa-music"></i>... x1
+'⬆' -> <i class="fa-solid fa-arrow-up"></i>... x1
+'🎉' -> ... x1
+'★' -> <i class="fa-solid fa-star"></i>... x15
